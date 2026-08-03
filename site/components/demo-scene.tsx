@@ -87,17 +87,11 @@ export function DemoScene() {
       const p = centerOf(regexRef.current)
       if (p) setCursor(p)
     } else if (AT_CARD.includes(phase)) {
-      // Query the live DOM rather than a ref: AnimatePresence swaps the cards,
-      // and a shared ref gets nulled by the exiting card's cleanup. Skip any
-      // exiting card (popLayout gives it position:absolute) and take the first
-      // in-flow card.
-      const cards = cardsRef.current
-      const first = cards
-        ? ([...cards.children] as HTMLElement[]).find(
-            (c) => getComputedStyle(c).position !== 'absolute'
-          )
-        : null
-      const p = centerOf(first ?? null)
+      // Query the live DOM rather than a ref: AnimatePresence swaps the whole
+      // set, so a shared ref gets nulled by the exiting set's cleanup. Cards are
+      // nested inside the presence wrapper, hence the descendant selector.
+      const first = cardsRef.current?.querySelector<HTMLElement>('.democard') ?? null
+      const p = centerOf(first)
       if (p) setCursor(p)
     } else if (phase === 'closing') {
       setCursor((c) => ({ ...c, opacity: 0 }))
@@ -179,36 +173,41 @@ export function DemoScene() {
               absolutely-positions the exiting cards — with the grid unpositioned
               they escaped to the panel and stacked on top of the incoming set.
               Worse when a background tab throttles timers mid-swap, which parks
-              both sets on screen until you come back. */}
+              both sets on screen until you come back.
+              `wait` only supports one child, so the set is a single keyed
+              wrapper; `display: contents` keeps the cards direct grid items, and
+              exit propagates from the wrapper down to each card. */}
           <AnimatePresence mode="wait" initial={false}>
-            {(board ? BOARD_CARDS : HISTORY_CARDS).map((card, i) => (
-              <motion.div
-                key={card.title}
-                className="democard"
-                initial={{ opacity: 0, y: 26, scale: 0.95 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: cardSelected && board && i === 0 ? 1.03 : 1,
-                  boxShadow:
-                    cardSelected && board && i === 0
-                      ? '0 0 0 3px rgba(47, 191, 113, 0.7), 0 10px 22px rgba(28,21,16,0.18)'
-                      : '0 0 0 0px rgba(47, 191, 113, 0), 0 6px 14px rgba(28,21,16,0.10)'
-                }}
-                exit={{ opacity: 0, y: -22, scale: 0.95 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 26, delay: i * 0.05 }}
-              >
-                <div className="democard__head" style={{ background: card.color }}>
-                  {card.title}
-                </div>
-                <div
-                  className={`democard__body${card.dark ? ' democard__body--dark' : ''}`}
-                  style={card.fill ? { background: card.fill, padding: 0 } : undefined}
+            <div key={board ? 'board' : 'history'} style={{ display: 'contents' }}>
+              {(board ? BOARD_CARDS : HISTORY_CARDS).map((card, i) => (
+                <motion.div
+                  key={card.title}
+                  className="democard"
+                  initial={{ opacity: 0, y: 26, scale: 0.95 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: cardSelected && board && i === 0 ? 1.03 : 1,
+                    boxShadow:
+                      cardSelected && board && i === 0
+                        ? '0 0 0 3px rgba(47, 191, 113, 0.7), 0 10px 22px rgba(28,21,16,0.18)'
+                        : '0 0 0 0px rgba(47, 191, 113, 0), 0 6px 14px rgba(28,21,16,0.10)'
+                  }}
+                  exit={{ opacity: 0, y: -22, scale: 0.95 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 26, delay: i * 0.05 }}
                 >
-                  {card.body}
-                </div>
-              </motion.div>
-            ))}
+                  <div className="democard__head" style={{ background: card.color }}>
+                    {card.title}
+                  </div>
+                  <div
+                    className={`democard__body${card.dark ? ' democard__body--dark' : ''}`}
+                    style={card.fill ? { background: card.fill, padding: 0 } : undefined}
+                  >
+                    {card.body}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </AnimatePresence>
         </div>
       </motion.div>
