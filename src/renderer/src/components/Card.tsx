@@ -76,7 +76,13 @@ export const Card = memo(function Card({
         e.dataTransfer.effectAllowed = 'copy'
         setDragImage(e)
       }}
-      onClick={onActivate}
+      onClick={(e) => {
+        // A click on the title bar must not copy: copying bumps the item to the
+        // front of history, which re-orders the strip between the two clicks of
+        // a double-click, so the rename never started on any card but the first.
+        if ((e.target as HTMLElement).closest('.card__header')) return
+        onActivate()
+      }}
       onContextMenu={(e) => {
         e.preventDefault()
         onSelect()

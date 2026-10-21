@@ -186,6 +186,7 @@ export function createMockApi(): GemApi {
         }
       }),
     regenerateTitle: () => Promise.resolve(),
+    regenerateAllTitles: () => Promise.resolve(0),
     setTheme: () => Promise.resolve(),
     setRetentionDays: () => Promise.resolve(),
     setShortcut: () => Promise.resolve(),

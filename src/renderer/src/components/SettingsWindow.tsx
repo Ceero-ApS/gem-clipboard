@@ -68,6 +68,7 @@ export function SettingsWindow() {
       onRetentionChange={changeRetention}
       onShortcutChange={changeShortcut}
       onAiChange={changeAi}
+      onRegenerateAll={() => window.api.regenerateAllTitles()}
       onCheckUpdate={() => void window.api.checkForUpdate()}
       onDownloadUpdate={() => void window.api.downloadUpdate()}
       onInstallUpdate={() => void window.api.installUpdate()}

@@ -21,6 +21,8 @@ interface SettingsProps {
   onRetentionChange: (days: number) => void
   onShortcutChange: (accel: string) => void
   onAiChange: (update: AiUpdate) => void
+  /** Re-title every clip; resolves with the number of AI requests queued. */
+  onRegenerateAll: () => Promise<number>
   onCheckUpdate: () => void
   onDownloadUpdate: () => void
   onInstallUpdate: () => void
@@ -52,6 +54,7 @@ export function Settings({
   onRetentionChange,
   onShortcutChange,
   onAiChange,
+  onRegenerateAll,
   onCheckUpdate,
   onDownloadUpdate,
   onInstallUpdate,
@@ -59,6 +62,7 @@ export function Settings({
 }: SettingsProps) {
   const keyRef = useRef<HTMLInputElement>(null)
   const [keyDirty, setKeyDirty] = useState(false)
+  const [regen, setRegen] = useState<string | null>(null)
 
   const submitAi = (patch: Partial<AiUpdate>): void => {
     const update: AiUpdate = {
@@ -229,6 +233,27 @@ export function Settings({
               onClick={() => submitAi({})}
             >
               Save
+            </button>
+          </div>
+          <div className="settings__row">
+            <span>{regen ?? 'Re-title every saved clip'}</span>
+            <button
+              className="settings__btn"
+              disabled={!settings.ai.enabled || !settings.ai.hasKey || regen === 'Working…'}
+              onClick={() => {
+                if (
+                  !window.confirm(
+                    'Replace the titles of ALL clips, including ones you renamed? Uses one API call per text, code or Markdown clip.'
+                  )
+                )
+                  return
+                setRegen('Working…')
+                void onRegenerateAll()
+                  .then((n) => setRegen(`Queued ${n} AI title${n === 1 ? '' : 's'} — they appear as they finish`))
+                  .catch(() => setRegen('Could not start — check your key'))
+              }}
+            >
+              Update all titles
             </button>
           </div>
           <div className="settings__hint">
