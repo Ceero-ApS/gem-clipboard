@@ -22,10 +22,12 @@
 
 ---
 
-## What's new — v0.2.24
+## What's new — v0.2.25
 
-- **Fixed a flash when Settings closed by clicking outside the app.** The dim overlay
-  now fades out in step with the panel instead of popping off mid-close.
+- **Sharper AI titles.** Titles are more specific, links and short one-liners are named
+  instantly without an API call, and you can pick Short or Descriptive in Settings.
+  Right-click a clip → *Regenerate title* to redo one.
+- **Newest models** for Anthropic, OpenAI and Gemini.
 
 Full history in the [changelog](CHANGELOG.md) · every version also has a
 [GitHub Release](https://github.com/Rapidlaunchcode-ApS/gem/releases) with downloads and

@@ -5,6 +5,15 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.25] — 2026-10-21
+
+- **Sharper AI titles.** The titler now asks for specific, recognisable names — it keeps the distinguishing detail (a name, place, product or function) instead of calling things "text" or "snippet", answers in the clip's own language, and sees your last few titles so near-duplicates stay distinct. Long clips send their start *and* end rather than just the start, and code drops licence headers and imports first.
+- **Links and short one-liners are named instantly, with no API call.** A link becomes its host and path; a single line of 40 characters or fewer is used as its own title.
+- **New Title style setting** in Settings → AI titles: *Short* (3–6 words) or *Descriptive* (6–10 words).
+- **New "Regenerate title" in the clip right-click menu** (text, code and Markdown clips, when AI titles are on).
+- **Newest models.** Anthropic is now Haiku 5.5 / Sonnet 5.5 / Opus 5.5, OpenAI is GPT-6 Luna / 6.1 Sol / Astra, and Gemini is 3.5 Flash-Lite / 3.8 Flash / 4 Argon. OpenAI requests now use `reasoning_effort: none`, since `minimal` is no longer accepted. If you had an older model selected, Gem falls back to the cheapest current one for your provider.
+- **Fixed the model picker not sticking.** The chosen model was dropped before it was saved, so Gem always used the cheapest model regardless of your pick.
+
 ## [0.2.24] — 2026-08-03
 
 - **Fixed a flash when Settings closed by clicking outside the app.** Clicking outside both the panel and Settings dismisses them together — that un-dims the panel and fades it out in the same instant. The dim overlay used to pop off the screen the moment Settings closed instead of fading with it, flashing the brighter panel underneath for a frame mid-close. It now fades out in step with everything else.
