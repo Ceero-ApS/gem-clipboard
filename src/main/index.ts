@@ -535,6 +535,8 @@ function registerIpc(): void {
     broadcastState()
   })
 
+  ipcMain.handle('titles:regenerate-all', () => enricher.regenerateAll())
+
   ipcMain.handle('item:retitle', (_e, id: unknown) => {
     enricher.regenerate(asString(id))
   })

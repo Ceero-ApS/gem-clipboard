@@ -215,6 +215,8 @@ export interface GemApi {
   renameItem: (id: string, title: string) => Promise<void>
   /** Ask the AI for a fresh title for an item. */
   regenerateTitle: (id: string) => Promise<void>
+  /** Re-title every clip; resolves with how many model requests were queued. */
+  regenerateAllTitles: () => Promise<number>
   assignToBoard: (itemId: string, boardId: string | null) => Promise<void>
   createBoard: (name: string) => Promise<void>
   deleteBoard: (id: string) => Promise<void>

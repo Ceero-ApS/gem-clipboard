@@ -54,10 +54,31 @@ export class Enricher {
     this.schedule(item, true)
   }
 
-  private schedule(item: ClipItem, force: boolean): void {
+  /**
+   * Re-title every clip: links and one-liners locally, the rest through the
+   * model (one request each, queued). Returns how many model requests were queued.
+   */
+  regenerateAll(): number {
+    if (!this.settings.aiEnabled()) return 0
+    let queued = 0
+    let renamed = false
+    for (const item of this.store.state().items) {
+      const local = localTitle(item.kind, item.content)
+      if (local) {
+        this.store.rename(item.id, local)
+        renamed = true
+      } else if (this.schedule(item, true)) {
+        queued++
+      }
+    }
+    if (renamed) this.onTitled()
+    return queued
+  }
+
+  private schedule(item: ClipItem, force: boolean): boolean {
     const kind = enrichableKind(item)
-    if (!kind || item.content.length < MIN_CHARS) return
-    if (this.inFlight.has(item.id)) return
+    if (!kind || item.content.length < MIN_CHARS) return false
+    if (this.inFlight.has(item.id)) return false
 
     // Mark it immediately so the card shows a "naming…" shimmer even while the
     // request waits in the queue behind an earlier clip.
@@ -67,6 +88,7 @@ export class Enricher {
     // One request at a time — clipboard bursts shouldn't fan out.
     const expected = force ? item.title : undefined
     this.queue = this.queue.then(() => this.enrich(item.id, kind, item.content, expected))
+    return true
   }
 
   private async enrich(
