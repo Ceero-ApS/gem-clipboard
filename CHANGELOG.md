@@ -5,6 +5,11 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.27] — 2026-10-21
+
+- **Fixed renaming a clip by double-clicking its title — it only worked on the first card.** The first click of the double-click ran the card's copy action, which moves that clip to the front of history; the strip re-ordered between the two clicks, so the second landed on a different card and the rename never started. Clicking a title bar no longer copies (clicking the card body still does).
+- **New "Update all titles" button** in Settings → AI titles. It re-titles every saved clip, including ones you renamed, after a confirmation. Links and short one-liners are named locally; text, code and Markdown clips use one AI request each.
+
 ## [0.2.26] — 2026-10-21
 
 - **Now built on Electron 42** (from 39), picking up roughly a year of Chromium and Node security and performance fixes, including the open Electron security advisories on the 39 line. No behaviour changes are intended.
