@@ -5,7 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@electron/universal@2.0.3': d078742515747703d03df96b01c0c44d8c4baace9bc1e676b69cc37d56a23770
+  '@electron/universal@2.0.3':
+    hash: d078742515747703d03df96b01c0c44d8c4baace9bc1e676b69cc37d56a23770
+    path: patches/@electron__universal@2.0.3.patch
 
 importers:
 
