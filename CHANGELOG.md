@@ -5,6 +5,10 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.26] — 2026-10-21
+
+- **Now built on Electron 42** (from 39), picking up roughly a year of Chromium and Node security and performance fixes, including the open Electron security advisories on the 39 line. No behaviour changes are intended.
+
 ## [0.2.25] — 2026-10-21
 
 - **Sharper AI titles.** The titler now asks for specific, recognisable names — it keeps the distinguishing detail (a name, place, product or function) instead of calling things "text" or "snippet", answers in the clip's own language, and sees your last few titles so near-duplicates stay distinct. Long clips send their start *and* end rather than just the start, and code drops licence headers and imports first.
