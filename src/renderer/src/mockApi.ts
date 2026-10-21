@@ -181,9 +181,11 @@ export function createMockApi(): GemApi {
           provider: 'anthropic',
           hasKey: false,
           keyHint: '',
-          model: 'claude-haiku-4-5'
+          model: 'claude-haiku-5-5',
+          titleStyle: 'short'
         }
       }),
+    regenerateTitle: () => Promise.resolve(),
     setTheme: () => Promise.resolve(),
     setRetentionDays: () => Promise.resolve(),
     setShortcut: () => Promise.resolve(),
