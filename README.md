@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.26
+## What's new — v0.2.27
+
+- **Rename works on every clip.** Double-clicking a title only worked on the first card.
+- **New "Update all titles" button** in Settings → AI titles.
+
+### v0.2.26
 
 - **Now built on Electron 42** (from 39) — about a year of Chromium and Node security fixes.
 
