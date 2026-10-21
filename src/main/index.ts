@@ -22,6 +22,7 @@ import {
   shortcutLabel,
   themeSchema,
   type ClipItem,
+  type TitlesProgress,
   type UpdateState
 } from '../shared/types'
 import { Enricher } from './enricher'
@@ -361,6 +362,12 @@ function broadcastState(): void {
   panel?.webContents.send('state:changed', store.state())
 }
 
+function broadcastProgress(progress: TitlesProgress | null): void {
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.isDestroyed()) win.webContents.send('titles:progress', progress)
+  }
+}
+
 function broadcastTitling(ids: string[]): void {
   panel?.webContents.send('titling:changed', ids)
 }
@@ -536,6 +543,7 @@ function registerIpc(): void {
   })
 
   ipcMain.handle('titles:regenerate-all', () => enricher.regenerateAll())
+  ipcMain.handle('titles:progress', () => enricher.progress())
 
   ipcMain.handle('item:retitle', (_e, id: unknown) => {
     enricher.regenerate(asString(id))
@@ -634,7 +642,7 @@ if (!gotLock) {
     migrateLegacyUserData()
     store = new HistoryStore()
     settings = new SettingsStore()
-    enricher = new Enricher(store, settings, broadcastState, broadcastTitling)
+    enricher = new Enricher(store, settings, broadcastState, broadcastTitling, broadcastProgress)
     watcher = new ClipboardWatcher(store, (item) => {
       broadcastState()
       enricher.maybeEnrich(item)
