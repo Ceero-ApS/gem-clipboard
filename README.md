@@ -22,7 +22,11 @@
 
 ---
 
-## What's new — v0.2.25
+## What's new — v0.2.26
+
+- **Now built on Electron 42** (from 39) — about a year of Chromium and Node security fixes.
+
+### v0.2.25
 
 - **Sharper AI titles.** Titles are more specific, links and short one-liners are named
   instantly without an API call, and you can pick Short or Descriptive in Settings.
