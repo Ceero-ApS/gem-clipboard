@@ -6,6 +6,7 @@ import {
   SHORTCUTS_WIN,
   type AiProvider,
   type AiUpdate,
+  type TitleStyle,
   type SettingsView,
   type Theme,
   type UpdateState
@@ -183,6 +184,18 @@ export function Settings({
                   {m.label}
                 </option>
               ))}
+            </select>
+          </div>
+
+          <div className="settings__row">
+            <span>Title style</span>
+            <select
+              className="settings__select"
+              value={settings.ai.titleStyle}
+              onChange={(e) => submitAi({ titleStyle: e.target.value as TitleStyle })}
+            >
+              <option value="short">Short · 3–6 words</option>
+              <option value="descriptive">Descriptive · 6–10 words</option>
             </select>
           </div>
 

@@ -16,6 +16,7 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import {
   aiProviderSchema,
+  titleStyleSchema,
   SHORTCUTS_MAC,
   SHORTCUTS_WIN,
   shortcutLabel,
@@ -430,6 +431,9 @@ function showItemMenu(id: string): void {
     { label: 'Paste', click: () => pasteItem(item) },
     { label: 'Copy', click: () => writeItemToClipboard(item) },
     { label: 'Rename…', click: () => panel?.webContents.send('item:edit', id) },
+    ...(settings.aiEnabled() && ['text', 'code', 'markdown'].includes(item.kind)
+      ? [{ label: 'Regenerate title', click: () => enricher.regenerate(id) }]
+      : []),
     { type: 'separator' },
     {
       label: item.pinned ? 'Unpin' : 'Pin',
@@ -531,6 +535,10 @@ function registerIpc(): void {
     broadcastState()
   })
 
+  ipcMain.handle('item:retitle', (_e, id: unknown) => {
+    enricher.regenerate(asString(id))
+  })
+
   ipcMain.handle('item:assign', (_e, id: unknown, boardId: unknown) => {
     store.assignToBoard(asString(id), boardId === null ? null : asString(boardId))
     broadcastState()
@@ -570,14 +578,16 @@ function registerIpc(): void {
   })
 
   ipcMain.handle('settings:set-ai', (_e, update: unknown) => {
-    const { apiKey, ...rest } = z
+    const parsed = z
       .object({
         enabled: z.boolean(),
         provider: aiProviderSchema,
-        apiKey: z.string().optional()
+        apiKey: z.string().optional(),
+        model: z.string().optional(),
+        titleStyle: titleStyleSchema.optional()
       })
       .parse(update)
-    settings.setAi(apiKey === undefined ? rest : { ...rest, apiKey })
+    settings.setAi(parsed)
   })
 
   ipcMain.handle('settings:set-shortcut', (_e, accel: unknown) => {

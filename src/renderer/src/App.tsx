@@ -40,7 +40,7 @@ export function App() {
     theme: 'system',
     retentionDays: 7,
     shortcut: 'CommandOrControl+Shift+V',
-    ai: { enabled: false, provider: 'anthropic', hasKey: false, keyHint: '', model: 'claude-haiku-4-5' }
+    ai: { enabled: false, provider: 'anthropic', hasKey: false, keyHint: '', model: 'claude-haiku-5-5', titleStyle: 'short' }
   })
   const searchRef = useRef<HTMLInputElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)

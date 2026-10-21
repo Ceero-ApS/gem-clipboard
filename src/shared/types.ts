@@ -57,6 +57,9 @@ export const legacyHistoryFileSchema = z.object({
 export const themeSchema = z.enum(['system', 'light', 'dark'])
 export type Theme = z.infer<typeof themeSchema>
 
+export const titleStyleSchema = z.enum(['short', 'descriptive'])
+export type TitleStyle = z.infer<typeof titleStyleSchema>
+
 export const aiProviderSchema = z.enum(['openai', 'gemini', 'anthropic'])
 export type AiProvider = z.infer<typeof aiProviderSchema>
 
@@ -67,19 +70,19 @@ export type AiProvider = z.infer<typeof aiProviderSchema>
  */
 export const AI_MODELS: Record<AiProvider, { id: string; label: string }[]> = {
   anthropic: [
-    { id: 'claude-haiku-4-5', label: 'Haiku 4.5 · cheapest' },
-    { id: 'claude-sonnet-5', label: 'Sonnet 5' },
-    { id: 'claude-opus-4-8', label: 'Opus 4.8' }
+    { id: 'claude-haiku-5-5', label: 'Haiku 5.5 · cheapest' },
+    { id: 'claude-sonnet-5-5', label: 'Sonnet 5.5' },
+    { id: 'claude-opus-5-5', label: 'Opus 5.5' }
   ],
   openai: [
-    { id: 'gpt-5-nano', label: 'GPT-5 nano · cheapest' },
-    { id: 'gpt-5-mini', label: 'GPT-5 mini' },
-    { id: 'gpt-5', label: 'GPT-5' }
+    { id: 'gpt-6-luna', label: 'GPT-6 Luna · cheapest' },
+    { id: 'gpt-6.1-sol', label: 'GPT-6.1 Sol' },
+    { id: 'gpt-6-astra', label: 'GPT-6 Astra' }
   ],
   gemini: [
-    { id: 'gemini-2.5-flash-lite', label: 'Flash-Lite · cheapest' },
-    { id: 'gemini-2.5-flash', label: 'Flash' },
-    { id: 'gemini-2.5-pro', label: 'Pro' }
+    { id: 'gemini-3.5-flash-lite', label: 'Flash-Lite 3.5 · cheapest' },
+    { id: 'gemini-3.8-flash', label: 'Flash 3.8' },
+    { id: 'gemini-4-argon', label: 'Gemini 4 Argon' }
   ]
 }
 
@@ -136,7 +139,7 @@ export function shortcutLabel(accel: string, isMac: boolean): string {
   return found?.label ?? list[0]!.label
 }
 
-const DEFAULT_AI = { enabled: false, provider: 'anthropic' as const, encryptedKey: '', model: '' }
+const DEFAULT_AI = { enabled: false, provider: 'anthropic' as const, encryptedKey: '', model: '', titleStyle: 'short' as const }
 
 /** On-disk settings; the API key is stored encrypted and never sent to the renderer. */
 export const settingsFileSchema = z
@@ -150,7 +153,8 @@ export const settingsFileSchema = z
         enabled: z.boolean().catch(false),
         provider: aiProviderSchema.catch('anthropic'),
         encryptedKey: z.string().catch(''),
-        model: z.string().catch('')
+        model: z.string().catch(''),
+        titleStyle: titleStyleSchema.catch('short')
       })
       .catch(DEFAULT_AI)
   })
@@ -171,6 +175,7 @@ export interface SettingsView {
     keyHint: string
     /** Chosen model id for the active provider (resolved to the cheapest default). */
     model: string
+    titleStyle: TitleStyle
   }
 }
 
@@ -178,9 +183,11 @@ export interface AiUpdate {
   enabled: boolean
   provider: AiProvider
   /** New key to store (encrypted); omit to keep the existing one. */
-  apiKey?: string
+  apiKey?: string | undefined
   /** Model id to use for the provider; omit to keep the current choice. */
-  model?: string
+  model?: string | undefined
+  /** Short (3-6 words) or descriptive titles; omit to keep the current choice. */
+  titleStyle?: TitleStyle | undefined
 }
 
 export interface AppState {
@@ -206,6 +213,8 @@ export interface GemApi {
   deleteItem: (id: string) => Promise<void>
   setPinned: (id: string, pinned: boolean) => Promise<void>
   renameItem: (id: string, title: string) => Promise<void>
+  /** Ask the AI for a fresh title for an item. */
+  regenerateTitle: (id: string) => Promise<void>
   assignToBoard: (itemId: string, boardId: string | null) => Promise<void>
   createBoard: (name: string) => Promise<void>
   deleteBoard: (id: string) => Promise<void>

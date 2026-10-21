@@ -8,6 +8,7 @@ import {
   settingsFileSchema,
   type AiProvider,
   type AiUpdate,
+  type TitleStyle,
   type SettingsFile,
   type SettingsView,
   type Theme
@@ -46,7 +47,8 @@ export class SettingsStore {
         provider: this.settings.ai.provider,
         hasKey: this.settings.ai.encryptedKey.length > 0,
         keyHint: key ? `${key.slice(0, 6)}••••••` : '',
-        model: this.aiModel()
+        model: this.aiModel(),
+        titleStyle: this.aiTitleStyle()
       }
     }
   }
@@ -72,6 +74,10 @@ export class SettingsStore {
 
   aiEnabled(): boolean {
     return this.settings.ai.enabled && this.settings.ai.encryptedKey.length > 0
+  }
+
+  aiTitleStyle(): TitleStyle {
+    return this.settings.ai.titleStyle
   }
 
   aiProvider(): AiProvider {
@@ -121,7 +127,13 @@ export class SettingsStore {
     if (update.model !== undefined) model = update.model
     this.settings = {
       ...this.settings,
-      ai: { enabled: update.enabled, provider: update.provider, encryptedKey, model }
+      ai: {
+        enabled: update.enabled,
+        provider: update.provider,
+        encryptedKey,
+        model,
+        titleStyle: update.titleStyle ?? this.settings.ai.titleStyle
+      }
     }
     this.save()
   }

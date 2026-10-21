@@ -15,6 +15,7 @@ const api: GemApi = {
   deleteItem: (id) => ipcRenderer.invoke('item:delete', id) as Promise<void>,
   setPinned: (id, pinned) => ipcRenderer.invoke('item:pin', id, pinned) as Promise<void>,
   renameItem: (id, title) => ipcRenderer.invoke('item:rename', id, title) as Promise<void>,
+  regenerateTitle: (id) => ipcRenderer.invoke('item:retitle', id) as Promise<void>,
   assignToBoard: (itemId, boardId) =>
     ipcRenderer.invoke('item:assign', itemId, boardId) as Promise<void>,
   createBoard: (name) => ipcRenderer.invoke('board:create', name) as Promise<void>,
