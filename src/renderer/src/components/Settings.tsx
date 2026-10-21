@@ -203,6 +203,27 @@ export function Settings({
             </select>
           </div>
 
+          <div className="settings__row">
+            <span>{regen ?? 'Re-title every saved clip'}</span>
+            <button
+              className="settings__btn"
+              disabled={!settings.ai.enabled || !settings.ai.hasKey || regen === 'Working…'}
+              onClick={() => {
+                if (
+                  !window.confirm(
+                    'Replace the titles of ALL clips, including ones you renamed? Uses one API call per text, code or Markdown clip.'
+                  )
+                )
+                  return
+                setRegen('Working…')
+                void onRegenerateAll()
+                  .then((n) => setRegen(`Queued ${n} title${n === 1 ? '' : 's'}`))
+                  .catch(() => setRegen('Could not start'))
+              }}
+            >
+              Update all titles
+            </button>
+          </div>
           {settings.ai.hasKey && (
             <div className="settings__key-saved">
               <span>Saved key</span>
@@ -233,27 +254,6 @@ export function Settings({
               onClick={() => submitAi({})}
             >
               Save
-            </button>
-          </div>
-          <div className="settings__row">
-            <span>{regen ?? 'Re-title every saved clip'}</span>
-            <button
-              className="settings__btn"
-              disabled={!settings.ai.enabled || !settings.ai.hasKey || regen === 'Working…'}
-              onClick={() => {
-                if (
-                  !window.confirm(
-                    'Replace the titles of ALL clips, including ones you renamed? Uses one API call per text, code or Markdown clip.'
-                  )
-                )
-                  return
-                setRegen('Working…')
-                void onRegenerateAll()
-                  .then((n) => setRegen(`Queued ${n} AI title${n === 1 ? '' : 's'} — they appear as they finish`))
-                  .catch(() => setRegen('Could not start — check your key'))
-              }}
-            >
-              Update all titles
             </button>
           </div>
           <div className="settings__hint">
