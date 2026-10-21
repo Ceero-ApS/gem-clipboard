@@ -5,6 +5,11 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.28] — 2026-10-21
+
+- **"Update all titles" now shows its progress.** While a batch runs, Settings → AI titles shows a bar with a running count ("Updating titles · 120 / 435"), and the button stays disabled until it finishes. The progress is kept by the app itself, so closing and reopening Settings mid-run picks the bar back up.
+- **Tidier AI-titles settings.** The re-title row sat flush against the API key field in 0.2.27; it now lives with the other title options (Model, Title style), and the key block keeps its own spacing.
+
 ## [0.2.27] — 2026-10-21
 
 - **Fixed renaming a clip by double-clicking its title — it only worked on the first card.** The first click of the double-click ran the card's copy action, which moves that clip to the front of history; the strip re-ordered between the two clicks, so the second landed on a different card and the rename never started. Clicking a title bar no longer copies (clicking the card body still does).

@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.27
+## What's new — v0.2.28
+
+- **"Update all titles" shows its progress** — a bar with a running count that survives closing and reopening Settings.
+- **Tidier AI-titles settings** — the re-title button now sits with the other title options.
+
+### v0.2.27
 
 - **Rename works on every clip.** Double-clicking a title only worked on the first card.
 - **New "Update all titles" button** in Settings → AI titles.
