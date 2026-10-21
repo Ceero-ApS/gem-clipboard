@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { AiUpdate, SettingsView, Theme, UpdateState } from '../../../shared/types'
+import type {
+  AiUpdate,
+  SettingsView,
+  Theme,
+  TitlesProgress,
+  UpdateState
+} from '../../../shared/types'
 import { Settings } from './Settings'
 
 const DEFAULT: SettingsView = {
@@ -14,11 +20,19 @@ export function SettingsWindow() {
   const [settings, setSettings] = useState<SettingsView>(DEFAULT)
   const [version, setVersion] = useState('')
   const [update, setUpdate] = useState<UpdateState>({ status: 'idle' })
+  const [titlesProgress, setTitlesProgress] = useState<TitlesProgress | null>(null)
 
   useEffect(() => {
     void window.api.getSettings().then(setSettings)
     void window.api.appVersion().then(setVersion)
-    return window.api.onUpdateStatus(setUpdate)
+    // A batch may already be running from before this window was (re)opened.
+    void window.api.getTitlesProgress().then(setTitlesProgress)
+    const offProgress = window.api.onTitlesProgress(setTitlesProgress)
+    const offUpdate = window.api.onUpdateStatus(setUpdate)
+    return () => {
+      offProgress()
+      offUpdate()
+    }
   }, [])
 
   // Explicit choice wins over prefers-color-scheme.
@@ -69,6 +83,7 @@ export function SettingsWindow() {
       onShortcutChange={changeShortcut}
       onAiChange={changeAi}
       onRegenerateAll={() => window.api.regenerateAllTitles()}
+      titlesProgress={titlesProgress}
       onCheckUpdate={() => void window.api.checkForUpdate()}
       onDownloadUpdate={() => void window.api.downloadUpdate()}
       onInstallUpdate={() => void window.api.installUpdate()}

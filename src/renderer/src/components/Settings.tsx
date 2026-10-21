@@ -7,6 +7,7 @@ import {
   type AiProvider,
   type AiUpdate,
   type TitleStyle,
+  type TitlesProgress,
   type SettingsView,
   type Theme,
   type UpdateState
@@ -23,6 +24,8 @@ interface SettingsProps {
   onAiChange: (update: AiUpdate) => void
   /** Re-title every clip; resolves with the number of AI requests queued. */
   onRegenerateAll: () => Promise<number>
+  /** The running "Update all titles" batch, or null. */
+  titlesProgress: TitlesProgress | null
   onCheckUpdate: () => void
   onDownloadUpdate: () => void
   onInstallUpdate: () => void
@@ -55,6 +58,7 @@ export function Settings({
   onShortcutChange,
   onAiChange,
   onRegenerateAll,
+  titlesProgress,
   onCheckUpdate,
   onDownloadUpdate,
   onInstallUpdate,
@@ -207,7 +211,12 @@ export function Settings({
             <span>{regen ?? 'Re-title every saved clip'}</span>
             <button
               className="settings__btn"
-              disabled={!settings.ai.enabled || !settings.ai.hasKey || regen === 'Working…'}
+              disabled={
+                !settings.ai.enabled ||
+                !settings.ai.hasKey ||
+                regen === 'Working…' ||
+                titlesProgress !== null
+              }
               onClick={() => {
                 if (
                   !window.confirm(
@@ -224,6 +233,19 @@ export function Settings({
               Update all titles
             </button>
           </div>
+          {titlesProgress && (
+            <div className="settings__progress">
+              <progress
+                className="settings__progress-bar"
+                max={titlesProgress.total}
+                value={titlesProgress.done}
+                aria-label="Updating titles"
+              />
+              <span className="settings__progress-label">
+                Updating titles · {titlesProgress.done} / {titlesProgress.total}
+              </span>
+            </div>
+          )}
           {settings.ai.hasKey && (
             <div className="settings__key-saved">
               <span>Saved key</span>

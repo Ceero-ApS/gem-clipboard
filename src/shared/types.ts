@@ -190,6 +190,12 @@ export interface AiUpdate {
   titleStyle?: TitleStyle | undefined
 }
 
+/** Progress of a running "Update all titles" batch. */
+export interface TitlesProgress {
+  total: number
+  done: number
+}
+
 export interface AppState {
   items: ClipItem[]
   boards: Board[]
@@ -217,6 +223,10 @@ export interface GemApi {
   regenerateTitle: (id: string) => Promise<void>
   /** Re-title every clip; resolves with how many model requests were queued. */
   regenerateAllTitles: () => Promise<number>
+  /** The running "Update all titles" batch, or null when none is active. */
+  getTitlesProgress: () => Promise<TitlesProgress | null>
+  /** Fired as the batch advances; null when it finishes. */
+  onTitlesProgress: (listener: (progress: TitlesProgress | null) => void) => () => void
   assignToBoard: (itemId: string, boardId: string | null) => Promise<void>
   createBoard: (name: string) => Promise<void>
   deleteBoard: (id: string) => Promise<void>

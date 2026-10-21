@@ -1,4 +1,4 @@
-import type { ClipItem } from '../shared/types'
+import type { ClipItem, TitlesProgress } from '../shared/types'
 import type { SettingsStore } from './settings'
 import type { HistoryStore } from './store'
 import {
@@ -27,13 +27,24 @@ export class Enricher {
   private queue: Promise<void> = Promise.resolve()
   /** Item ids with an in-flight titling request, for the "naming…" indicator. */
   private readonly inFlight = new Set<string>()
+  /** Items still pending in the running "Update all titles" batch, and its size. */
+  private readonly batchIds = new Set<string>()
+  private batchTotal = 0
 
   constructor(
     private readonly store: HistoryStore,
     private readonly settings: SettingsStore,
     private readonly onTitled: () => void,
-    private readonly onTitlingChange: (ids: string[]) => void
+    private readonly onTitlingChange: (ids: string[]) => void,
+    private readonly onProgress: (progress: TitlesProgress | null) => void
   ) {}
+
+  /** The running "Update all titles" batch, or null. Survives the Settings window closing. */
+  progress(): TitlesProgress | null {
+    return this.batchTotal > 0
+      ? { total: this.batchTotal, done: this.batchTotal - this.batchIds.size }
+      : null
+  }
 
   maybeEnrich(item: ClipItem): void {
     if (!this.settings.aiEnabled()) return
@@ -67,15 +78,16 @@ export class Enricher {
       if (local) {
         this.store.rename(item.id, local)
         renamed = true
-      } else if (this.schedule(item, true)) {
+      } else if (this.schedule(item, true, true)) {
         queued++
       }
     }
     if (renamed) this.onTitled()
+    if (queued > 0) this.onProgress(this.progress())
     return queued
   }
 
-  private schedule(item: ClipItem, force: boolean): boolean {
+  private schedule(item: ClipItem, force: boolean, inBatch = false): boolean {
     const kind = enrichableKind(item)
     if (!kind || item.content.length < MIN_CHARS) return false
     if (this.inFlight.has(item.id)) return false
@@ -83,6 +95,10 @@ export class Enricher {
     // Mark it immediately so the card shows a "naming…" shimmer even while the
     // request waits in the queue behind an earlier clip.
     this.inFlight.add(item.id)
+    if (inBatch) {
+      this.batchIds.add(item.id)
+      this.batchTotal++
+    }
     this.emitTitling()
 
     // One request at a time — clipboard bursts shouldn't fan out.
@@ -132,6 +148,10 @@ export class Enricher {
 
   private finish(itemId: string): void {
     if (this.inFlight.delete(itemId)) this.emitTitling()
+    if (this.batchIds.delete(itemId)) {
+      if (this.batchIds.size === 0) this.batchTotal = 0
+      this.onProgress(this.progress())
+    }
   }
 
   private emitTitling(): void {

@@ -1,5 +1,11 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { AppState, GemApi, SettingsView, UpdateState } from '../shared/types'
+import type {
+  AppState,
+  GemApi,
+  SettingsView,
+  TitlesProgress,
+  UpdateState
+} from '../shared/types'
 
 function subscribe<T>(channel: string, listener: (payload: T) => void): () => void {
   const handler = (_e: Electron.IpcRendererEvent, payload: T): void => listener(payload)
@@ -16,6 +22,8 @@ const api: GemApi = {
   setPinned: (id, pinned) => ipcRenderer.invoke('item:pin', id, pinned) as Promise<void>,
   renameItem: (id, title) => ipcRenderer.invoke('item:rename', id, title) as Promise<void>,
   regenerateAllTitles: () => ipcRenderer.invoke('titles:regenerate-all') as Promise<number>,
+  getTitlesProgress: () => ipcRenderer.invoke('titles:progress') as Promise<TitlesProgress | null>,
+  onTitlesProgress: (listener) => subscribe<TitlesProgress | null>('titles:progress', listener),
   regenerateTitle: (id) => ipcRenderer.invoke('item:retitle', id) as Promise<void>,
   assignToBoard: (itemId, boardId) =>
     ipcRenderer.invoke('item:assign', itemId, boardId) as Promise<void>,
