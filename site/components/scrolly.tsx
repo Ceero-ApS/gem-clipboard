@@ -173,14 +173,14 @@ function LinkCard() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          rapidlaunchcode.app
+          ceero.eu
         </motion.span>
         <motion.span
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.55 }}
         >
-          https://rapidlaunchcode.app/work
+          https://ceero.eu/work
         </motion.span>
       </div>
       <div className="bigcard__foot">

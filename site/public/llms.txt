@@ -13,7 +13,7 @@
 - Platforms: macOS (universal — Intel and Apple Silicon) and Windows 10/11 (x64)
 - Price: Free
 - License: MIT (open source)
-- Maker: Rapidlaunchcode (https://rapidlaunchcode.app)
+- Maker: Ceero (https://ceero.eu)
 - Source code: https://github.com/Rapidlaunchcode-ApS/gem
 - Website: https://www.gemclipboard.app
 - Shortcut to open: ⌘⇧V on macOS, Ctrl+Alt+V on Windows (Windows reserves

@@ -92,6 +92,14 @@ a {
   display: block;
 }
 
+.brand__by {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  margin-left: -0.15rem;
+}
+
 .nav__links {
   display: flex;
   align-items: center;
@@ -1459,6 +1467,18 @@ a {
 
 .footer a:hover {
   color: var(--ink);
+}
+
+.footer__maker a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.footer__ceeromark {
+  width: 11px;
+  height: auto;
+  display: block;
 }
 
 .footer__links {

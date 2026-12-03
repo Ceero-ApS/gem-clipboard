@@ -33,7 +33,12 @@ export default function OpengraphImage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={gemDataUri} width={58} height={58} alt="" />
-          <div style={{ fontSize: 38, fontWeight: 700 }}>Gem</div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+            <div style={{ fontSize: 38, fontWeight: 700 }}>Gem</div>
+            <div style={{ fontSize: 20, fontWeight: 400, color: 'rgba(28,21,16,0.5)' }}>
+              by Ceero
+            </div>
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
