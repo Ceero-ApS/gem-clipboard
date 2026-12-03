@@ -1,4 +1,4 @@
-const REPO_API = 'https://api.github.com/repos/Rapidlaunchcode-ApS/gem'
+const REPO_API = 'https://api.github.com/repos/Ceero-ApS/gem-clipboard'
 
 export interface RepoStats {
   stars: number

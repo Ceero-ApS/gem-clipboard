@@ -15,7 +15,7 @@ PR, then tags `vX.Y.Z` on main. The GitHub Release must carry all six update-fee
 assets (`Gem-macOS-universal.zip` + `.blockmap` + `latest-mac.yml`,
 `Gem-Windows-Setup.exe` + `.blockmap` + `latest.yml`) or electron-updater breaks
 for everyone already on ≥0.2.7. Push and release run as the
-`Rapidlaunchcode-ApS` gh account.
+`Ceero-ApS` gh account.
 
 ## Autonomy
 

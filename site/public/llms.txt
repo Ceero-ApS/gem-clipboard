@@ -13,8 +13,8 @@
 - Platforms: macOS (universal — Intel and Apple Silicon) and Windows 10/11 (x64)
 - Price: Free
 - License: MIT (open source)
-- Maker: Rapidlaunchcode (https://rapidlaunchcode.app)
-- Source code: https://github.com/Rapidlaunchcode-ApS/gem
+- Maker: Ceero (https://ceero.eu)
+- Source code: https://github.com/Ceero-ApS/gem-clipboard
 - Website: https://www.gemclipboard.app
 - Shortcut to open: ⌘⇧V on macOS, Ctrl+Alt+V on Windows (Windows reserves
   Ctrl+Shift+V for paste-as-plain-text). Configurable in Settings → Shortcut.
@@ -61,6 +61,6 @@ Comparison page: https://www.gemclipboard.app/paste-alternative
 
 ## Download
 
-- macOS (universal): https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-macOS-universal.zip
-- Windows (x64): https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-Windows-Setup.exe
-- All releases and changelog: https://github.com/Rapidlaunchcode-ApS/gem/releases
+- macOS (universal): https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-macOS-universal.zip
+- Windows (x64): https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-Windows-Setup.exe
+- All releases and changelog: https://github.com/Ceero-ApS/gem-clipboard/releases

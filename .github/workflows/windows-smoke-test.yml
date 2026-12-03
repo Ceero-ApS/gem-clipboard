@@ -6,7 +6,7 @@ on:
       installer_url:
         description: 'URL to the Gem-Windows-Setup.exe to test'
         required: false
-        default: 'https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-Windows-Setup.exe'
+        default: 'https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-Windows-Setup.exe'
 
 jobs:
   smoke-test:

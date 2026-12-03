@@ -1,10 +1,14 @@
 export const SITE_URL = 'https://www.gemclipboard.app'
-export const REPO_URL = 'https://github.com/Rapidlaunchcode-ApS/gem'
+export const REPO_URL = 'https://github.com/Ceero-ApS/gem-clipboard'
 export const MAC_URL = `${REPO_URL}/releases/latest/download/Gem-macOS-universal.zip`
 export const WIN_URL = `${REPO_URL}/releases/latest/download/Gem-Windows-Setup.exe`
 export const VERSION = '0.2.28'
 /** Ships in the SoftwareApplication JSON-LD as dateModified. Bump with VERSION. */
 export const VERSION_DATE = '2026-10-21'
+
+/** Gem's maker, for attribution, authorship metadata and the Organization JSON-LD. */
+export const MAKER = 'Ceero'
+export const MAKER_URL = 'https://ceero.eu'
 
 export const TAGLINE = 'Every copy, kept and understood.'
 /** Search-result description — kept under ~155 chars so Google doesn't truncate it. */
@@ -12,7 +16,7 @@ export const META_DESCRIPTION =
   'Gem is a free, open-source clipboard manager for Mac and Windows. Searchable history, context-aware previews, pinboards. No account, no subscription.'
 /** The long form — used for OG/JSON-LD, where there is no snippet limit. */
 export const DESCRIPTION =
-  'Looking for a free alternative to Paste? Gem is an open-source (MIT), local-first clipboard manager for macOS and Windows — with code syntax highlighting, Markdown rendering, link cards, and color-swatch previews, plus pinboards and optional AI titles. Free, no account, no subscription.'
+  'Looking for a free alternative to Paste? Gem is an open-source (MIT), local-first clipboard manager for macOS and Windows — with code syntax highlighting, Markdown rendering, link cards, and color-swatch previews, plus pinboards and optional AI titles. Free, no account, no subscription. Made by Ceero.'
 
 /** Short, extractable Q&A — powers both the visible FAQ and FAQPage JSON-LD (GEO). */
 export const FAQ: { q: string; a: string }[] = [

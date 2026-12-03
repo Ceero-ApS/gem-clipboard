@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
@@ -5,6 +6,8 @@ import {
   DESCRIPTION,
   FAQ,
   MAC_URL,
+  MAKER,
+  MAKER_URL,
   META_DESCRIPTION,
   REPO_URL,
   SITE_URL,
@@ -48,9 +51,9 @@ export const metadata: Metadata = {
     'macOS clipboard',
     'context-aware clipboard'
   ],
-  authors: [{ name: 'Rapidlaunchcode', url: 'https://rapidlaunchcode.app' }],
-  creator: 'Rapidlaunchcode',
-  publisher: 'Rapidlaunchcode',
+  authors: [{ name: MAKER, url: MAKER_URL }],
+  creator: MAKER,
+  publisher: MAKER,
   category: 'productivity',
   alternates: { canonical: '/' },
   robots: {
@@ -95,8 +98,8 @@ const softwareLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   author: {
     '@type': 'Organization',
-    name: 'Rapidlaunchcode',
-    url: 'https://rapidlaunchcode.app'
+    name: MAKER,
+    url: MAKER_URL
   },
   featureList: [
     'Context-aware previews for code, markdown, links, colors and images',
@@ -118,9 +121,17 @@ const siteLd = {
   inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
-    name: 'Rapidlaunchcode',
-    url: 'https://rapidlaunchcode.app'
+    name: MAKER,
+    url: MAKER_URL
   }
+}
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: MAKER,
+  url: MAKER_URL,
+  logo: `${SITE_URL}/ceero-icon.png`
 }
 
 const faqLd = {
@@ -138,6 +149,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         {children}
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }}
@@ -145,6 +157,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
         />
         <script
           type="application/ld+json"

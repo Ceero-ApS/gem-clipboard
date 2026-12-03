@@ -14,3 +14,9 @@ allowBuilds:
 
 patchedDependencies:
   '@electron/universal@2.0.3': patches/@electron__universal@2.0.3.patch
+
+# Dependabot-flagged transitive deps (electron-builder's tree), pinned past
+# their patched versions. Both >3 days old, clearing the supply-chain guard.
+overrides:
+  tar: '>=8.0.0 <9.0.0'
+  fast-uri: '>=3.1.9 <4.0.0'
