@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to Gem are recorded here. Each version also has a matching
-[GitHub Release](https://github.com/Rapidlaunchcode-ApS/gem/releases) with downloads
+[GitHub Release](https://github.com/Ceero-ApS/gem-clipboard/releases) with downloads
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 

@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://www.gemclipboard.app'
-export const REPO_URL = 'https://github.com/Rapidlaunchcode-ApS/gem'
+export const REPO_URL = 'https://github.com/Ceero-ApS/gem-clipboard'
 export const MAC_URL = `${REPO_URL}/releases/latest/download/Gem-macOS-universal.zip`
 export const WIN_URL = `${REPO_URL}/releases/latest/download/Gem-Windows-Setup.exe`
 export const VERSION = '0.2.28'

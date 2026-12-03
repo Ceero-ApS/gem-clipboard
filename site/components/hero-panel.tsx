@@ -220,7 +220,7 @@ const POOL: Card[] = [
           </svg>
         </span>
         <span className="linkbody__host">github.com</span>
-        <span>Rapidlaunchcode-ApS/gem</span>
+        <span>Ceero-ApS/gem-clipboard</span>
       </div>
     )
   },

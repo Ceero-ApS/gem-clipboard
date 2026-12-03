@@ -5,7 +5,7 @@
   "main": "./out/main/index.js",
   "type": "module",
   "private": true,
-  "author": "Rapidlaunchcode",
+  "author": "Ceero",
   "license": "MIT",
   "scripts": {
     "dev": "electron-vite dev --watch",
@@ -50,8 +50,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "Rapidlaunchcode-ApS",
-        "repo": "gem"
+        "owner": "Ceero-ApS",
+        "repo": "gem-clipboard"
       }
     ],
     "mac": {

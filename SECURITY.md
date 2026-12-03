@@ -4,9 +4,9 @@
 
 Please report security issues **privately** — do not open a public issue.
 
-- Preferred: [open a private vulnerability report](https://github.com/Rapidlaunchcode-ApS/gem/security/advisories/new)
+- Preferred: [open a private vulnerability report](https://github.com/Ceero-ApS/gem-clipboard/security/advisories/new)
   (GitHub → Security → Report a vulnerability).
-- Or email **nicklas@rapidlaunchcode.app**.
+- Or email **nicklas@ceero.eu**.
 
 We aim to acknowledge within a few days and to ship a fix or mitigation before any
 public disclosure.
@@ -35,5 +35,5 @@ If any of these don't match, **do not run the app** and please report it.
 
 Only the latest release is supported. Always download from the official sources:
 
-- Releases: https://github.com/Rapidlaunchcode-ApS/gem/releases
+- Releases: https://github.com/Ceero-ApS/gem-clipboard/releases
 - Website: https://gem-clipboard.vercel.app

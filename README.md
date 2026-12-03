@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Rapidlaunchcode-ApS/gem/main/build/logo.png" alt="Gem logo" width="132" height="132">
+  <img src="https://raw.githubusercontent.com/Ceero-ApS/gem-clipboard/main/build/logo.png" alt="Gem logo" width="132" height="132">
 </p>
 
 <h1 align="center">Gem</h1>
@@ -10,15 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-macOS-universal.zip"><b>Download for Mac</b></a> ·
-  <a href="https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-Windows-Setup.exe"><b>Download for Windows</b></a> ·
+  <a href="https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-macOS-universal.zip"><b>Download for Mac</b></a> ·
+  <a href="https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-Windows-Setup.exe"><b>Download for Windows</b></a> ·
   <a href="https://www.gemclipboard.app"><b>Gem Clipboard website</b></a> ·
   <a href="CHANGELOG.md"><b>Changelog</b></a>
 </p>
 
 <!-- Badges must stay on ONE source line — a newline between them makes GitHub
      break each onto its own row instead of laying them out inline. -->
-<p align="center"><img src="https://img.shields.io/github/v/release/Rapidlaunchcode-ApS/gem?color=2fbf71&label=release" alt="Latest release">&nbsp; <img src="https://img.shields.io/github/stars/Rapidlaunchcode-ApS/gem?color=2fbf71" alt="GitHub stars">&nbsp; <img src="https://img.shields.io/github/downloads/Rapidlaunchcode-ApS/gem/total?color=2fbf71&label=downloads" alt="Downloads">&nbsp; <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-2f8f5b" alt="Platforms">&nbsp; <img src="https://img.shields.io/badge/license-MIT-2fbf71" alt="MIT license"></p>
+<p align="center"><img src="https://img.shields.io/github/v/release/Ceero-ApS/gem-clipboard?color=2fbf71&label=release" alt="Latest release">&nbsp; <img src="https://img.shields.io/github/stars/Ceero-ApS/gem-clipboard?color=2fbf71" alt="GitHub stars">&nbsp; <img src="https://img.shields.io/github/downloads/Ceero-ApS/gem-clipboard/total?color=2fbf71&label=downloads" alt="Downloads">&nbsp; <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-2f8f5b" alt="Platforms">&nbsp; <img src="https://img.shields.io/badge/license-MIT-2fbf71" alt="MIT license"></p>
 
 ---
 
@@ -44,7 +44,7 @@
 - **Newest models** for Anthropic, OpenAI and Gemini.
 
 Full history in the [changelog](CHANGELOG.md) · every version also has a
-[GitHub Release](https://github.com/Rapidlaunchcode-ApS/gem/releases) with downloads and
+[GitHub Release](https://github.com/Ceero-ApS/gem-clipboard/releases) with downloads and
 SHA-256 checksums.
 
 ---
@@ -60,7 +60,7 @@ ever makes are the optional AI titles, and only if you turn them on with your ow
 
 ## Download
 
-**macOS (Universal — Intel & Apple Silicon)** — [`Gem-macOS-universal.zip`](https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-macOS-universal.zip)
+**macOS (Universal — Intel & Apple Silicon)** — [`Gem-macOS-universal.zip`](https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-macOS-universal.zip)
 Unzip and move **Gem.app** to Applications, then open it. The build is a universal binary
 signed with a **Developer ID** certificate and **notarized by Apple**, so it runs natively on
 both Intel and Apple Silicon and opens straight away with no security warning.
@@ -71,7 +71,7 @@ both Intel and Apple Silicon and opens straight away with no security warning.
 > Maintainers: see [SIGNING.md](SIGNING.md) for how the signed + notarized build is produced
 > (needs an Apple Developer account).
 
-**Windows (x64)** — [`Gem-Windows-Setup.exe`](https://github.com/Rapidlaunchcode-ApS/gem/releases/latest/download/Gem-Windows-Setup.exe)
+**Windows (x64)** — [`Gem-Windows-Setup.exe`](https://github.com/Ceero-ApS/gem-clipboard/releases/latest/download/Gem-Windows-Setup.exe)
 Run the installer. It isn't code-signed yet, so if SmartScreen warns, choose
 **More info → Run anyway**.
 
@@ -142,4 +142,4 @@ pnpm dist:win     # build a Windows installer into dist/
 
 ## License
 
-[MIT](LICENSE) © Rapidlaunchcode
+[MIT](LICENSE) © Ceero
