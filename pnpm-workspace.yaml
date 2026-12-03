@@ -20,3 +20,9 @@ patchedDependencies:
 overrides:
   tar: '>=8.0.0 <9.0.0'
   fast-uri: '>=3.1.9 <4.0.0'
+  cross-spawn: '>=7.1.0 <8.0.0'
+  # Scoped to the two resolved versions actually in the flagged range
+  # (7.x-11.0.7) — minimatch@3.1.5/5.1.9 are below it, used by legacy
+  # glob/jake consumers with an incompatible API, and left alone.
+  'minimatch@9.0.9': '^11.0.8'
+  'minimatch@10.2.6': '^11.0.8'
