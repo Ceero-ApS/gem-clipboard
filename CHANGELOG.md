@@ -5,6 +5,11 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.30] — 2026-12-27
+
+- **Security: AI titles no longer send likely secrets.** With AI titles on, earlier versions sent copied private keys, API tokens and passwords to your AI provider like any other text. Short passwords could also be sent as examples alongside the next clip. Gem now skips clips that look like a key, token or password, and anything a password manager marks as concealed. If you copied secrets while AI titles were on, consider replacing them. Detection is by pattern, so an unlabeled password inside a longer text can still get through.
+- **New Settings layout.** Settings is now split into General, AI titles and Updates, with a sidebar and one tidy row per setting. A dot marks Updates when a new version is ready, and downloads show a progress bar.
+
 ## [0.2.29] — 2026-12-27
 
 - **New look.** The translucent glass is gone, replaced by solid, neutral surfaces with thin borders in both light and dark. Cards show a small colored icon for the clip type instead of a colored title bar, and green is the one accent color. The panel, preview, Settings and the welcome window all match.
