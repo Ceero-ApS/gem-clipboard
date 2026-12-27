@@ -395,6 +395,12 @@ function flushStale(): void {
   staleTitlingIds = null
 }
 
+function broadcastSettings(): void {
+  if (settingsWin && !settingsWin.isDestroyed()) {
+    settingsWin.webContents.send('settings:changed', settings.view())
+  }
+}
+
 function broadcastUpdate(state: UpdateState): void {
   panel?.webContents.send('update:status', state)
   if (settingsWin && !settingsWin.isDestroyed()) {
@@ -665,7 +671,14 @@ if (!gotLock) {
     migrateLegacyUserData()
     store = new HistoryStore()
     settings = new SettingsStore()
-    enricher = new Enricher(store, settings, broadcastState, broadcastTitling, broadcastProgress)
+    enricher = new Enricher(
+      store,
+      settings,
+      broadcastState,
+      broadcastTitling,
+      broadcastProgress,
+      broadcastSettings
+    )
     watcher = new ClipboardWatcher(store, (item) => {
       broadcastState()
       enricher.maybeEnrich(item)

@@ -58,7 +58,7 @@ const PANES: { id: Pane; label: string; Icon: typeof SunIcon }[] = [
 ]
 
 export function Settings(props: SettingsProps) {
-  const { version, update, onClose } = props
+  const { settings, version, update, onClose } = props
   const [pane, setPane] = useState<Pane>('general')
   const updateWaiting = update.status === 'available' || update.status === 'downloaded'
 
@@ -78,6 +78,13 @@ export function Settings(props: SettingsProps) {
               {label}
               {id === 'updates' && updateWaiting && (
                 <span className="settings__dot" role="img" aria-label="Update ready" />
+              )}
+              {id === 'ai' && settings.ai.keyRejected && (
+                <span
+                  className="settings__dot settings__dot--error"
+                  role="img"
+                  aria-label="API key rejected"
+                />
               )}
             </button>
           ))}
@@ -114,18 +121,26 @@ function Group({ label, children }: { label?: string; children: ReactNode }) {
 interface RowProps {
   title: string
   hint?: string | undefined
+  /** Something the user has to fix; replaces the hint. */
+  error?: string | undefined
   /** Id of the control this row names; makes the text clickable. */
   htmlFor?: string
   children: ReactNode
 }
 
 /** Name and explanation on the left, one control on the right. */
-function Row({ title, hint, htmlFor, children }: RowProps) {
+function Row({ title, hint, error, htmlFor, children }: RowProps) {
   return (
     <div className="settings__row">
       <div className="settings__text">
         {htmlFor ? <label htmlFor={htmlFor}>{title}</label> : <span>{title}</span>}
-        {hint && <p className="settings__hint">{hint}</p>}
+        {error ? (
+          <p className="settings__hint settings__hint--error" role="alert">
+            {error}
+          </p>
+        ) : (
+          hint && <p className="settings__hint">{hint}</p>
+        )}
       </div>
       {children}
     </div>
@@ -300,6 +315,11 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
           title="API key"
           htmlFor="ai-key"
           hint={ai.hasKey ? `Saved, encrypted: ${ai.keyHint}` : 'Stored encrypted on this device.'}
+          error={
+            ai.keyRejected
+              ? `${providerLabel(ai.provider)} rejected ${ai.keyHint}. Paste a new key.`
+              : undefined
+          }
         >
           <div className="settings__key-row">
             <input
@@ -309,6 +329,7 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
               className="settings__key"
               placeholder={ai.hasKey ? 'Replace key' : `${providerLabel(ai.provider)} API key`}
               spellCheck={false}
+              aria-invalid={ai.keyRejected}
               onChange={(e) => setKeyDirty(e.target.value.trim().length > 0)}
               onKeyDown={(e) => {
                 e.stopPropagation()

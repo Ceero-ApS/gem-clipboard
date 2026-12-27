@@ -24,6 +24,8 @@ Clipboard manager for macOS and Windows (Electron). See AGENTS.md for commands a
   setting is a row in a bordered group: name and hint left, one control right.
   Changes save immediately, so the window has a close button and no "Done".
 - A new setting goes in an existing group; add a pane only when it fits none.
+- A problem the user must fix replaces that row's hint in `--danger`, with a dot on the
+  pane in the sidebar. `--danger` is used for nothing else.
 - References (Mobbin):
   [ChatGPT](https://mobbin.com/screens/396e6b9f-9eaf-4a3b-94a6-bc2a8f898331) and
   [Microsoft Copilot](https://mobbin.com/screens/6b2ff76b-aeea-47aa-a184-ccbe6f35b26d) for the sidebar,

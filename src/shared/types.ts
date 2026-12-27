@@ -173,6 +173,8 @@ export interface SettingsView {
     enabled: boolean
     provider: AiProvider
     hasKey: boolean
+    /** The provider refused the saved key on the last request. */
+    keyRejected: boolean
     /** Masked preview of the saved key, e.g. "sk-ant••••" ("" when none). */
     keyHint: string
     /** Chosen model id for the active provider (resolved to the cheapest default). */
@@ -241,6 +243,8 @@ export interface GemApi {
   /** Fired with the ids of items currently getting an AI title. */
   onTitlingChange: (listener: (ids: string[]) => void) => () => void
   getSettings: () => Promise<SettingsView>
+  /** Fired when the AI provider starts or stops rejecting the saved key. */
+  onSettingsChange: (listener: (settings: SettingsView) => void) => () => void
   setTheme: (theme: Theme) => Promise<void>
   setRetentionDays: (days: number) => Promise<void>
   setAiSettings: (update: AiUpdate) => Promise<void>

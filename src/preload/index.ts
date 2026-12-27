@@ -34,6 +34,7 @@ const api: GemApi = {
   onItemEdit: (listener) => subscribe<string>('item:edit', listener),
   onTitlingChange: (listener) => subscribe<string[]>('titling:changed', listener),
   getSettings: () => ipcRenderer.invoke('settings:get') as Promise<SettingsView>,
+  onSettingsChange: (listener) => subscribe<SettingsView>('settings:changed', listener),
   setTheme: (theme) => ipcRenderer.invoke('settings:set-theme', theme) as Promise<void>,
   setRetentionDays: (days) =>
     ipcRenderer.invoke('settings:set-retention', days) as Promise<void>,
