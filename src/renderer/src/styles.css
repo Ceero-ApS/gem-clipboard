@@ -5,77 +5,40 @@
 }
 
 /* ── Theme tokens ───────────────────────────────────────
-   Dark is the default; light applies via the system scheme
-   unless the user forces a theme with data-theme. */
+   Solid surfaces, no translucency. light-dark() follows the system scheme;
+   data-theme forces one. Keep --bg in sync with WINDOW_BG in main/index.ts. */
 
 :root {
-  /* Liquid Glass: highly translucent, specular top edge, soft sheen. Light and
-     dark share this treatment — only the tint and text colour differ. */
-  --bg: rgba(34, 36, 46, 0.3);
-  --surface: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
-  --surface-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.11));
-  --border: rgba(255, 255, 255, 0.18);
-  --glass-highlight: rgba(255, 255, 255, 0.42);
-  --glass-sheen: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.16),
-    rgba(255, 255, 255, 0.03) 40%,
-    rgba(255, 255, 255, 0)
-  );
-  --text: rgba(255, 255, 255, 0.95);
-  --text-dim: rgba(255, 255, 255, 0.6);
-  --text-faint: rgba(255, 255, 255, 0.4);
-  --accent: #43d888;
-  --overlay-bg: rgba(34, 36, 46, 0.62);
-  --code-bg: rgba(10, 10, 14, 0.4);
-  --radius: 16px;
-  /* Opaque fallback for surfaces the OS renders itself (e.g. the Windows
-     <select> popup), where a translucent/gradient --surface can't apply. */
-  --surface-solid: #2a2c38;
-}
+  color-scheme: light dark;
+  --bg: light-dark(#f3f3f2, #151517);
+  --surface: light-dark(#ffffff, #1f1f22);
+  --surface-strong: light-dark(#e6e6e4, #2d2d31);
+  --code-bg: light-dark(#fafaf9, #19191b);
+  --border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.09));
+  --border-strong: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.2));
+  --text: light-dark(#1b1b1d, #ededef);
+  --text-dim: light-dark(#5c5c62, #a3a3ab);
+  --text-faint: light-dark(#6c6c73, #8a8a92);
+  --accent: light-dark(#0b7d45, #43d888);
+  /* Text and icons placed on --accent. */
+  --accent-ink: light-dark(#ffffff, #06291a);
+  --radius: 12px;
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --bg: rgba(250, 251, 255, 0.34);
-    --surface: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.42));
-    --surface-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7));
-    --border: rgba(255, 255, 255, 0.75);
-    --glass-highlight: rgba(255, 255, 255, 0.9);
-    --glass-sheen: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.7),
-      rgba(255, 255, 255, 0.2) 45%,
-      rgba(255, 255, 255, 0)
-    );
-    --text: rgba(20, 22, 30, 0.92);
-    --text-dim: rgba(20, 22, 30, 0.58);
-    --text-faint: rgba(20, 22, 30, 0.42);
-    --accent: #12a45c;
-    --overlay-bg: rgba(250, 251, 255, 0.7);
-    --code-bg: #1f1f26;
-    --surface-solid: #f3f4f8;
-  }
+  --syntax-keyword: light-dark(#c0303b, #ff7b7b);
+  --syntax-type: light-dark(#a8501a, #fc9867);
+  --syntax-function: light-dark(#3f7a1f, #a9dc76);
+  --syntax-string: light-dark(#8a6100, #ffd479);
+  --syntax-number: light-dark(#7a43b6, #d5a6ff);
+  --syntax-attr: light-dark(#0f7766, #8fe3cf);
+  --syntax-comment: light-dark(#6b7280, #8b93a1);
 }
 
 :root[data-theme='light'] {
-  --bg: rgba(250, 251, 255, 0.34);
-  --surface: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.42));
-  --surface-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7));
-  --border: rgba(255, 255, 255, 0.75);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-sheen: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 255, 255, 0.2) 45%,
-    rgba(255, 255, 255, 0)
-  );
-  --text: rgba(20, 22, 30, 0.92);
-  --text-dim: rgba(20, 22, 30, 0.58);
-  --text-faint: rgba(20, 22, 30, 0.42);
-  --accent: #12a45c;
-  --overlay-bg: rgba(250, 251, 255, 0.7);
-  --code-bg: #1f1f26;
-  --surface-solid: #f3f4f8;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 html,
@@ -89,24 +52,20 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
   font-size: 13px;
   color: var(--text);
-  background: transparent;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   user-select: none;
   cursor: default;
 }
 
-/* ── Panel (glass sheet over the vibrancy window) ───── */
+/* ── Panel ──────────────────────────────────────────── */
 
 .panel {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--glass-sheen), var(--bg);
-  /* No border: the OS rounds and edges the window itself, with a radius that
-     differs per version. A hairline drawn here can't follow it, so it showed on
-     the straight sides and got cut off at every corner. The radius only shapes
-     the sheet during the warp and must stay below the native one. */
-  border-radius: 8px;
+  /* No border or radius: the OS rounds and edges the window itself, with a
+     radius that differs per version, so anything drawn here can't follow it. */
   overflow: hidden;
   /* Warp in/out: GPU-composited transform + opacity transition, driven by the
      `panel--hidden` class (main coordinates the enter/leave with the window). */
@@ -121,7 +80,7 @@ body {
   opacity: 0;
 }
 
-/* Modal scrim: dim + blur the panel while the Settings window is open. Stays
+/* Modal scrim: dim the panel while the Settings window is open. Stays
    mounted and transitions opacity both ways (rather than mount/unmount) so a
    Settings close that lands mid-panel-fade — e.g. clicking outside both
    windows, which hides the panel and un-dims it in the same tick — fades out
@@ -130,15 +89,12 @@ body {
   position: absolute;
   inset: 0;
   z-index: 20;
-  border-radius: inherit;
-  background: rgba(8, 10, 14, 0.44);
-  backdrop-filter: blur(7px) saturate(85%);
-  -webkit-backdrop-filter: blur(7px) saturate(85%);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 1;
   transition: opacity 0.16s ease;
 }
 
-/* visibility (after the fade) drops the blur pass entirely while not dimmed. */
+/* visibility (after the fade) drops the layer entirely while not dimmed. */
 .panel__scrim--hidden {
   opacity: 0;
   visibility: hidden;
@@ -152,7 +108,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px 4px;
+  padding: 12px 16px 6px;
 }
 
 .search {
@@ -163,13 +119,14 @@ body {
   flex-shrink: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 6px 10px;
 }
 
+/* Quiet on purpose: search holds focus the whole time the panel is open, and
+   the accent ring belongs to the selected card. */
 .search:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  border-color: var(--border-strong);
 }
 
 .search__icon {
@@ -237,12 +194,12 @@ body {
 
 .tabs__tab--drop {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .tabs__dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -280,7 +237,7 @@ body {
 
 .filters {
   display: flex;
-  gap: 6px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
   flex: 0 1 auto;
@@ -296,25 +253,24 @@ body {
   border: none;
   display: flex;
   align-items: center;
-  background: var(--surface);
+  background: none;
   color: var(--text-dim);
   font-size: 12px;
   font-family: inherit;
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 5px 9px;
+  border-radius: 7px;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;
 }
 
 .filters__chip:hover {
-  background: var(--surface-strong);
   color: var(--text);
 }
 
 .filters__chip--active {
-  background: var(--accent);
-  color: #fff;
+  background: var(--surface-strong);
+  color: var(--text);
 }
 
 .panel__count {
@@ -353,7 +309,7 @@ body {
 .strip {
   flex: 1;
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: stretch;
   overflow-x: auto;
   overflow-y: hidden;
@@ -362,12 +318,12 @@ body {
 }
 
 .strip::-webkit-scrollbar {
-  height: 8px;
+  height: 6px;
 }
 
 .strip::-webkit-scrollbar-thumb {
   background: var(--surface-strong);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .strip::-webkit-scrollbar-track {
@@ -377,48 +333,41 @@ body {
   margin-inline: 16px;
 }
 
-/* Square glass cards */
+/* Square cards: one solid surface, content first */
 .card {
   height: 100%;
   aspect-ratio: 1 / 1;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  background: var(--glass-sheen), var(--surface), linear-gradient(var(--bg), var(--bg));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  /* Skip layout and paint for cards scrolled out of view. No backdrop-filter: a
-     card only has the panel's flat tint behind it (the frosted desktop is the
-     native window material, out of its reach), so a blur per card only cost
-     a GPU pass each. The extra --bg layer above gives the same depth. */
+  /* Skip layout and paint for cards scrolled out of view. */
   content-visibility: auto;
-  /* One hairline only: an inset highlight under the border doubles the top edge. */
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-highlight);
+  border-color: var(--border-strong);
 }
 
-.card--selected {
+.card--selected,
+.card--selected:hover {
   border-color: var(--accent);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent),
-    0 10px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .card__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 13px;
-  font-size: 13px;
+  gap: 8px;
+  padding: 10px 8px 8px 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  color: var(--text);
   flex-shrink: 0;
 }
 
@@ -430,27 +379,30 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: text;
+  min-width: 0;
+}
+
+.card__kind-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card__kind-icon {
   flex-shrink: 0;
-  opacity: 0.9;
+  color: var(--kind);
 }
 
-/* AI titling in progress — shimmering "Naming…" label + gentle card glow. */
+/* AI titling in progress — shimmering "Naming…" label + accent border. */
 .card--titling {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent),
-    0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .card__naming {
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0.55) 20%,
-    rgba(255, 255, 255, 1) 42%,
-    rgba(255, 255, 255, 0.55) 64%
+    var(--text-faint) 20%,
+    var(--text) 42%,
+    var(--text-faint) 64%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -460,7 +412,7 @@ body {
 }
 
 .card__naming-icon {
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--accent);
   animation: gem-sparkle 1.25s ease-in-out infinite;
 }
 
@@ -488,11 +440,11 @@ body {
 .card__title-input {
   flex: 1;
   min-width: 0;
-  background: rgba(0, 0, 0, 0.25);
-  border: none;
+  background: var(--bg);
+  border: 1px solid var(--accent);
   border-radius: 6px;
   outline: none;
-  color: #fff;
+  color: var(--text);
   font-size: 12px;
   font-weight: 600;
   font-family: inherit;
@@ -501,29 +453,39 @@ body {
 }
 
 .card__title-input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--text-faint);
 }
 
 .card__pin {
   appearance: none;
   border: none;
   background: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-faint);
   cursor: pointer;
-  padding: 1px 2px;
+  padding: 4px;
   line-height: 1;
   display: flex;
   align-items: center;
-  border-radius: 4px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  /* Shown when it is useful: hovered, selected, keyboard-focused or pinned. */
+  opacity: 0;
+}
+
+.card:hover .card__pin,
+.card--selected .card__pin,
+.card__pin:focus-visible,
+.card__pin--active {
+  opacity: 1;
 }
 
 .card__pin:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  background: var(--surface-strong);
 }
 
 .card__pin--active {
-  color: #fff;
+  color: var(--accent);
 }
 
 .card__body {
@@ -532,18 +494,13 @@ body {
   position: relative;
 }
 
-/* Keep the editor background solid while the mask fades only the text. */
-.card__body:has(.card__code) {
-  background: var(--code-bg);
-}
-
 .card__footer {
   display: flex;
   justify-content: space-between;
-  padding: 7px 13px;
+  padding: 7px 13px 10px;
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
   color: var(--text-faint);
-  border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -570,8 +527,8 @@ body {
 /* ── Card content previews ──────────────────────────── */
 
 .card__text {
-  padding: 12px 13px;
-  font-size: 12.5px;
+  padding: 2px 13px 0;
+  font-size: 13px;
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
@@ -582,23 +539,23 @@ body {
 
 .card__code {
   height: 100%;
-  padding: 13px 14px;
+  padding: 2px 13px 0;
   overflow: hidden;
   font-family: 'SF Mono', ui-monospace, Menlo, monospace;
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 11.5px;
+  line-height: 1.6;
   mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
 
 .card__code code {
   white-space: pre-wrap;
   word-break: break-all;
-  color: #e8eaf0;
+  color: var(--text);
 }
 
 .card__markdown {
-  padding: 12px 13px;
-  font-size: 12px;
+  padding: 0 13px;
+  font-size: 12.5px;
   line-height: 1.55;
   height: 100%;
   overflow: hidden;
@@ -641,7 +598,7 @@ body {
 
 .card__markdown pre code {
   background: none;
-  color: #e8eaf0;
+  color: var(--text);
 }
 
 .card__markdown a {
@@ -677,8 +634,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.6);
   padding: 4px 10px;
   border-radius: 7px;
 }
@@ -697,13 +653,12 @@ body {
 .card__link-badge {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  color: var(--text-dim);
+  background: color-mix(in srgb, var(--kind) 14%, transparent);
+  color: var(--kind);
 }
 
 .card__link-host {
@@ -721,14 +676,14 @@ body {
   overflow: hidden;
 }
 
-/* ── Syntax highlighting (Paste-like palette, both themes) ── */
+/* ── Syntax highlighting (palette in the theme tokens) ── */
 
 .hljs-keyword,
 .hljs-operator,
 .hljs-selector-tag,
 .hljs-template-tag,
 .hljs-deletion {
-  color: #ff6b6b;
+  color: var(--syntax-keyword);
 }
 
 .hljs-built_in,
@@ -737,25 +692,25 @@ body {
 .hljs-class .hljs-title,
 .hljs-section,
 .hljs-name {
-  color: #fc9867;
+  color: var(--syntax-type);
 }
 
 .hljs-title,
 .hljs-title.function_ {
-  color: #a9dc76;
+  color: var(--syntax-function);
 }
 
 .hljs-string,
 .hljs-regexp,
 .hljs-meta .hljs-string {
-  color: #ffd479;
+  color: var(--syntax-string);
 }
 
 .hljs-number,
 .hljs-literal,
 .hljs-symbol,
 .hljs-bullet {
-  color: #d5a6ff;
+  color: var(--syntax-number);
 }
 
 .hljs-attr,
@@ -766,19 +721,19 @@ body {
 .hljs-selector-class,
 .hljs-selector-id,
 .hljs-addition {
-  color: #8fe3cf;
+  color: var(--syntax-attr);
 }
 
 .hljs-comment,
 .hljs-quote,
 .hljs-doctag {
-  color: #8b93a1;
+  color: var(--syntax-comment);
   font-style: italic;
 }
 
 .hljs-meta,
 .hljs-link {
-  color: #ffb86c;
+  color: var(--syntax-type);
 }
 
 .hljs-emphasis {
@@ -843,7 +798,7 @@ body {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -852,12 +807,10 @@ body {
 
 .preview__card,
 .settings {
-  background: var(--overlay-bg);
-  backdrop-filter: blur(42px) saturate(185%);
-  -webkit-backdrop-filter: blur(42px) saturate(185%);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
 
@@ -874,9 +827,14 @@ body {
   padding: 10px 14px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-dim);
+  color: var(--text);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.preview__header span:last-child {
+  font-weight: 400;
+  color: var(--text-faint);
 }
 
 .preview__body {
@@ -903,7 +861,7 @@ body {
 }
 
 .preview__code code {
-  color: #e8eaf0;
+  color: var(--text);
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -948,7 +906,7 @@ body {
 
 .preview__markdown pre code {
   background: none;
-  color: #e8eaf0;
+  color: var(--text);
 }
 
 .preview__image {
@@ -992,15 +950,14 @@ body {
 }
 
 .settings__label {
-  font-size: 12px;
-  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
 .settings__segments {
   display: flex;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-strong);
   border-radius: 9px;
   padding: 2px;
   gap: 2px;
@@ -1030,9 +987,9 @@ body {
 }
 
 .settings__segment--active {
-  background: var(--surface-strong);
+  background: light-dark(#ffffff, #48484e);
   color: var(--text);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .settings__row {
@@ -1050,7 +1007,7 @@ body {
 
 .settings__select {
   appearance: none;
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
@@ -1064,12 +1021,10 @@ body {
   background-position: right 9px center;
 }
 
-/* Windows renders the <select> popup itself instead of deferring to the OS,
-   and it can't use --surface's gradient there — it silently falls back to a
-   white popup while the (light-on-dark-theme) text stays unset, making
-   unselected rows invisible. Give the popup rows an explicit solid color. */
+/* Windows draws the <select> popup itself and can fall back to white behind
+   light text, so give its rows explicit colors. */
 .settings__select option {
-  background-color: var(--surface-solid);
+  background-color: var(--surface);
   color: var(--text);
 }
 
@@ -1105,7 +1060,7 @@ body {
 }
 
 .settings__switch:checked {
-  background: #34c759;
+  background: var(--accent);
   border-color: transparent;
 }
 
@@ -1210,18 +1165,18 @@ body {
 .settings__btn--accent {
   background: var(--accent);
   border-color: transparent;
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .settings__btn--accent:hover:not(:disabled) {
   filter: brightness(1.07);
 }
 
-/* First-run onboarding — its own glass window (renderer at #onboarding) */
+/* First-run onboarding — its own window (renderer at #onboarding) */
 .onboarding-win {
   height: 100%;
   overflow-y: auto;
-  background: var(--glass-sheen), var(--bg);
+  background: var(--bg);
   color: var(--text);
   display: flex;
   align-items: center;
@@ -1321,7 +1276,7 @@ body {
   border: none;
   border-radius: 10px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -1339,7 +1294,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--glass-sheen), var(--bg);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -1363,7 +1318,7 @@ body {
   appearance: none;
   border: none;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -1456,11 +1411,21 @@ body {
   white-space: nowrap;
   padding: 7px 12px;
   border-radius: 8px;
-  background: var(--dragchip-color, var(--surface-strong));
-  color: #fff;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   pointer-events: none;
+}
+
+.dragchip::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--dragchip-color);
 }
