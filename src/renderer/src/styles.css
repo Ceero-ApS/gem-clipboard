@@ -102,12 +102,11 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--glass-sheen), var(--bg);
-  /* The window itself is inset from the screen edges and natively rounded —
-     the panel renders as a floating card, so it gets a full hairline. No inset
-     top highlight on top of it: the border already is one, and the two stack
-     into a 2px top edge that reads as a second rounded rect at the corners. */
-  border: 1px solid var(--glass-highlight);
-  border-radius: 10px;
+  /* No border: the OS rounds and edges the window itself, with a radius that
+     differs per version. A hairline drawn here can't follow it, so it showed on
+     the straight sides and got cut off at every corner. The radius only shapes
+     the sheet during the warp and must stay below the native one. */
+  border-radius: 8px;
   overflow: hidden;
   /* Warp in/out: GPU-composited transform + opacity transition, driven by the
      `panel--hidden` class (main coordinates the enter/leave with the window). */
@@ -139,8 +138,11 @@ body {
   transition: opacity 0.16s ease;
 }
 
+/* visibility (after the fade) drops the blur pass entirely while not dimmed. */
 .panel__scrim--hidden {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease, visibility 0s linear 0.16s;
   pointer-events: none;
 }
 
@@ -163,7 +165,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 6px 10px;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
 }
 
 .search:focus-within {
@@ -383,15 +384,17 @@ body {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  background: var(--glass-sheen), var(--surface);
+  background: var(--glass-sheen), var(--surface), linear-gradient(var(--bg), var(--bg));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  backdrop-filter: blur(38px) saturate(185%);
-  -webkit-backdrop-filter: blur(38px) saturate(185%);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 8px 22px rgba(0, 0, 0, 0.22);
+  /* Skip layout and paint for cards scrolled out of view. No backdrop-filter: a
+     card only has the panel's flat tint behind it (the frosted desktop is the
+     native window material, out of its reach), so a blur per card only cost
+     a GPU pass each. The extra --bg layer above gives the same depth. */
+  content-visibility: auto;
+  /* One hairline only: an inset highlight under the border doubles the top edge. */
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
   transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
@@ -416,7 +419,6 @@ body {
   font-weight: 600;
   color: rgba(255, 255, 255, 0.96);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
   flex-shrink: 0;
 }
 
@@ -855,9 +857,7 @@ body {
   -webkit-backdrop-filter: blur(42px) saturate(185%);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 

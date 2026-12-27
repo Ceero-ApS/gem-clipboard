@@ -1,12 +1,14 @@
 import DOMPurify from 'dompurify'
-import hljs from 'highlight.js'
 import { marked } from 'marked'
-import { memo, useMemo } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import type { ClipItem } from '../../../shared/types'
-import { KIND_META, timeAgo } from '../kinds'
+import { highlightSnippet } from '../highlight'
+import { KIND_META } from '../kinds'
 import { KindIcon, LinkIcon, PinIcon, SparkleIcon } from './Icons'
 
 const PREVIEW_CHARS = 1200
+/** Build a card's body this far before it scrolls into view. */
+const BODY_MARGIN_PX = 800
 
 /**
  * Drag a compact name chip instead of the whole card. A full-size card under the
@@ -28,8 +30,16 @@ function useNameDragImage(label: string, color: string) {
   }
 }
 
+/**
+ * Callbacks take the item (or its id) instead of closing over it, so the same
+ * functions serve every card and memo() can skip the cards that didn't change.
+ */
 interface CardProps {
   item: ClipItem
+  /** Relative copy time; a prop so memoized cards still refresh when it changes. */
+  age: string
+  /** Build the body on mount instead of waiting until it nears the viewport. */
+  eager: boolean
   /** Set when the card is shown inside a pinboard — colors the header like Paste. */
   boardColor: string | null
   selected: boolean
@@ -38,18 +48,20 @@ interface CardProps {
   titling: boolean
   /** Briefly true right after a click copies this clip, to flash a confirmation. */
   copied: boolean
-  onSelect: () => void
+  onSelect: (id: string) => void
   /** Single click: copy the clip to the clipboard and close the panel. */
-  onActivate: () => void
-  onTogglePin: () => void
-  onContextMenu: () => void
-  onStartRename: () => void
-  onRenamed: (title: string) => void
+  onActivate: (id: string) => void
+  onTogglePin: (item: ClipItem) => void
+  onContextMenu: (id: string) => void
+  onStartRename: (id: string) => void
+  onRenamed: (id: string, title: string) => void
   onEditCancel: () => void
 }
 
 export const Card = memo(function Card({
   item,
+  age,
+  eager,
   boardColor,
   selected,
   editing,
@@ -66,8 +78,27 @@ export const Card = memo(function Card({
   const headerColor = boardColor ?? (item.kind === 'color' ? item.content : KIND_META[item.kind].color)
   const setDragImage = useNameDragImage(item.title ?? KIND_META[item.kind].label, headerColor)
 
+  // Bodies are the expensive part (highlighting, Markdown, image decoding) and
+  // most of a long history is never scrolled to, so build them on approach.
+  const ref = useRef<HTMLDivElement>(null)
+  const [showBody, setShowBody] = useState(eager)
+  useEffect(() => {
+    const el = ref.current
+    if (showBody || !el) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setShowBody(true)
+      },
+      { root: el.parentElement, rootMargin: `0px ${BODY_MARGIN_PX}px` }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [showBody])
+  const kindTitle = kindLabel(item, showBody)
+
   return (
     <div
+      ref={ref}
       className={`card${selected ? ' card--selected' : ''}${titling && !item.title ? ' card--titling' : ''}${copied ? ' card--copied' : ''}`}
       data-id={item.id}
       draggable={!editing}
@@ -81,12 +112,12 @@ export const Card = memo(function Card({
         // front of history, which re-orders the strip between the two clicks of
         // a double-click, so the rename never started on any card but the first.
         if ((e.target as HTMLElement).closest('.card__header')) return
-        onActivate()
+        onActivate(item.id)
       }}
       onContextMenu={(e) => {
         e.preventDefault()
-        onSelect()
-        onContextMenu()
+        onSelect(item.id)
+        onContextMenu(item.id)
       }}
       role="option"
       aria-selected={selected}
@@ -100,20 +131,20 @@ export const Card = memo(function Card({
         onDoubleClick={(e) => {
           if (editing) return
           e.stopPropagation()
-          onStartRename()
+          onStartRename(item.id)
         }}
       >
         {editing ? (
           <input
             className="card__title-input"
             defaultValue={item.title ?? ''}
-            placeholder={kindTitle(item)}
+            placeholder={kindTitle}
             autoFocus
             spellCheck={false}
             onClick={(e) => e.stopPropagation()}
-            onBlur={(e) => onRenamed(e.currentTarget.value)}
+            onBlur={(e) => onRenamed(item.id, e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') onRenamed(e.currentTarget.value)
+              if (e.key === 'Enter') onRenamed(item.id, e.currentTarget.value)
               else if (e.key === 'Escape') onEditCancel()
             }}
           />
@@ -125,7 +156,7 @@ export const Card = memo(function Card({
         ) : (
           <span className="card__kind" title={item.title ?? 'Double-click to rename'}>
             {!item.title && <KindIcon kind={item.kind} size={12} className="card__kind-icon" />}
-            {item.title ?? kindTitle(item)}
+            {item.title ?? kindTitle}
           </span>
         )}
         <button
@@ -133,26 +164,26 @@ export const Card = memo(function Card({
           title={item.pinned ? 'Unpin' : 'Pin'}
           onClick={(e) => {
             e.stopPropagation()
-            onTogglePin()
+            onTogglePin(item)
           }}
         >
           <PinIcon size={13} filled={item.pinned} />
         </button>
       </div>
       <div className="card__body">
-        <CardBody item={item} />
+        {showBody && <CardBody item={item} />}
       </div>
       <div className="card__footer">
-        <span>{timeAgo(item.copiedAt)}</span>
+        <span>{age}</span>
         {copied ? <span className="card__copied">Copied ✓</span> : <span>{sizeLabel(item)}</span>}
       </div>
     </div>
   )
 })
 
-function kindTitle(item: ClipItem): string {
-  if (item.kind === 'code') {
-    const lang = detectLanguage(item.content)
+function kindLabel(item: ClipItem, detectLanguage: boolean): string {
+  if (item.kind === 'code' && detectLanguage) {
+    const lang = highlightSnippet(item.content).language
     return lang ? `Code · ${lang}` : 'Code'
   }
   return KIND_META[item.kind].label
@@ -166,18 +197,6 @@ function sizeLabel(item: ClipItem): string {
     return item.chars === 1 ? '1 character' : `${item.chars.toLocaleString()} characters`
   }
   return ''
-}
-
-const languageCache = new Map<string, string | null>()
-
-function detectLanguage(content: string): string | null {
-  const key = content.slice(0, 200)
-  const cached = languageCache.get(key)
-  if (cached !== undefined) return cached
-  const result = hljs.highlightAuto(content.slice(0, PREVIEW_CHARS))
-  const lang = result.language ?? null
-  languageCache.set(key, lang)
-  return lang
 }
 
 function CardBody({ item }: { item: ClipItem }) {
@@ -228,10 +247,7 @@ function LinkBody({ url }: { url: string }) {
 }
 
 function CodeBody({ content }: { content: string }) {
-  const html = useMemo(() => {
-    const snippet = content.slice(0, PREVIEW_CHARS)
-    return DOMPurify.sanitize(hljs.highlightAuto(snippet).value)
-  }, [content])
+  const { html } = highlightSnippet(content)
   return (
     <pre className="card__code">
       <code dangerouslySetInnerHTML={{ __html: html }} />
