@@ -180,6 +180,7 @@ export function createMockApi(): GemApi {
           enabled: false,
           provider: 'anthropic',
           hasKey: false,
+          keyRejected: false,
           keyHint: '',
           model: 'claude-haiku-5-5',
           titleStyle: 'short'
@@ -189,6 +190,7 @@ export function createMockApi(): GemApi {
     regenerateAllTitles: () => Promise.resolve(0),
     getTitlesProgress: () => Promise.resolve(null),
     onTitlesProgress: () => () => undefined,
+    onSettingsChange: () => () => undefined,
     setTheme: () => Promise.resolve(),
     setRetentionDays: () => Promise.resolve(),
     setShortcut: () => Promise.resolve(),

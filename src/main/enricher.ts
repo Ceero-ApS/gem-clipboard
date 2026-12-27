@@ -5,6 +5,7 @@ import { looksSecret } from './secrets'
 import {
   MIN_CHARS,
   buildPrompt,
+  isKeyRejected,
   localTitle,
   parseTitle,
   prepareSnippet,
@@ -27,7 +28,7 @@ export function isSecret(item: ClipItem): boolean {
  * Gives freshly captured clips a title: derived locally where no model is needed
  * (links, short one-liners), otherwise generated with the user's own API key
  * (BYOK). Runs entirely in the main process; failures are logged and skipped —
- * the clip simply keeps its kind label.
+ * the clip simply keeps its kind label. A rejected key is also shown in Settings.
  */
 export class Enricher {
   private queue: Promise<void> = Promise.resolve()
@@ -42,7 +43,8 @@ export class Enricher {
     private readonly settings: SettingsStore,
     private readonly onTitled: () => void,
     private readonly onTitlingChange: (ids: string[]) => void,
-    private readonly onProgress: (progress: TitlesProgress | null) => void
+    private readonly onProgress: (progress: TitlesProgress | null) => void,
+    private readonly onKeyStatus: () => void
   ) {}
 
   /** The running "Update all titles" batch, or null. Survives the Settings window closing. */
@@ -124,16 +126,16 @@ export class Enricher {
       this.finish(itemId)
       return
     }
+    const provider = this.settings.aiProvider()
+    const reportKey = (rejected: boolean): void => {
+      if (this.settings.reportAiKey(provider, key, rejected)) this.onKeyStatus()
+    }
     try {
       const recent = this.recentTitles(itemId)
       const prompt =
         buildPrompt(kind, this.settings.aiTitleStyle(), recent) + prepareSnippet(kind, content)
-      const raw = await requestTitle(
-        this.settings.aiProvider(),
-        this.settings.aiModel(),
-        key,
-        prompt
-      )
+      const raw = await requestTitle(provider, this.settings.aiModel(), key, prompt)
+      reportKey(false)
       const title = parseTitle(raw)
       if (!title) return
       const current = this.store.get(itemId)
@@ -142,6 +144,7 @@ export class Enricher {
       this.store.rename(itemId, title)
       this.onTitled()
     } catch (err) {
+      if (isKeyRejected(err)) reportKey(true)
       console.error('AI titling failed:', err instanceof Error ? err.message : err)
     } finally {
       this.finish(itemId)

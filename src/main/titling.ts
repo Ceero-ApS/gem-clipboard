@@ -111,6 +111,22 @@ export function parseTitle(raw: string): string | null {
   return cleaned
 }
 
+/** The provider refused the API key itself, as opposed to a passing failure. */
+export function isKeyRejected(err: unknown): boolean {
+  return err instanceof Anthropic.AuthenticationError || err instanceof KeyRejectedError
+}
+
+class KeyRejectedError extends Error {}
+
+async function httpError(provider: string, res: Response): Promise<Error> {
+  const body = await res.text()
+  const message = `${provider} ${res.status}: ${body.slice(0, 200)}`
+  // Gemini answers 400, not 401, for a key it doesn't recognise.
+  return res.status === 401 || body.includes('API_KEY_INVALID')
+    ? new KeyRejectedError(message)
+    : new Error(message)
+}
+
 export async function requestTitle(
   provider: AiProvider,
   model: string,
@@ -141,7 +157,7 @@ export async function requestTitle(
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS)
       })
-      if (!res.ok) throw new Error(`OpenAI ${res.status}: ${(await res.text()).slice(0, 200)}`)
+      if (!res.ok) throw await httpError('OpenAI', res)
       const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
       return data.choices?.[0]?.message?.content ?? ''
     }
@@ -158,7 +174,7 @@ export async function requestTitle(
           signal: AbortSignal.timeout(TIMEOUT_MS)
         }
       )
-      if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`)
+      if (!res.ok) throw await httpError('Gemini', res)
       const data = (await res.json()) as {
         candidates?: { content?: { parts?: { text?: string }[] } }[]
       }

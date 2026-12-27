@@ -22,6 +22,8 @@
   --accent: light-dark(#0b7d45, #43d888);
   /* Text and icons placed on --accent. */
   --accent-ink: light-dark(#ffffff, #06291a);
+  /* Errors the user has to act on, nothing else. */
+  --danger: light-dark(#c0303b, #ff7b7b);
   --radius: 12px;
 
   --syntax-keyword: light-dark(#c0303b, #ff7b7b);
@@ -996,6 +998,10 @@ body {
   background: var(--accent);
 }
 
+.settings__dot--error {
+  background: var(--danger);
+}
+
 .settings__version {
   margin-top: auto;
   padding: 0 10px;
@@ -1096,6 +1102,10 @@ body {
   line-height: 1.4;
   color: var(--text-faint);
   overflow-wrap: anywhere;
+}
+
+.settings__hint--error {
+  color: var(--danger);
 }
 
 .settings__footnote {
@@ -1214,6 +1224,10 @@ body {
   color: var(--text);
   font-family: 'SF Mono', ui-monospace, Menlo, monospace;
   font-size: 12px;
+}
+
+.settings__key[aria-invalid='true'] {
+  border-color: var(--danger);
 }
 
 .settings__key::placeholder {

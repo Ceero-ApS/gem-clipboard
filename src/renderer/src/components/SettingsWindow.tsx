@@ -12,7 +12,7 @@ const DEFAULT: SettingsView = {
   theme: 'system',
   retentionDays: 7,
   shortcut: 'CommandOrControl+Shift+V',
-  ai: { enabled: false, provider: 'anthropic', hasKey: false, keyHint: '', model: 'claude-haiku-5-5', titleStyle: 'short' }
+  ai: { enabled: false, provider: 'anthropic', hasKey: false, keyRejected: false, keyHint: '', model: 'claude-haiku-5-5', titleStyle: 'short' }
 }
 
 /** Root of the standalone, screen-centered Settings window (renderer at #settings). */
@@ -28,9 +28,11 @@ export function SettingsWindow() {
     // A batch may already be running from before this window was (re)opened.
     void window.api.getTitlesProgress().then(setTitlesProgress)
     const offProgress = window.api.onTitlesProgress(setTitlesProgress)
+    const offSettings = window.api.onSettingsChange(setSettings)
     const offUpdate = window.api.onUpdateStatus(setUpdate)
     return () => {
       offProgress()
+      offSettings()
       offUpdate()
     }
   }, [])

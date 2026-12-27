@@ -21,6 +21,8 @@ const DEFAULT_SHORTCUT =
 export class SettingsStore {
   private settings: SettingsFile
   private readonly filePath: string
+  /** The provider refused the saved key. Not persisted: the next request finds out again. */
+  private keyRejected = false
 
   constructor() {
     this.filePath = join(app.getPath('userData'), 'settings.json')
@@ -46,6 +48,7 @@ export class SettingsStore {
         enabled: this.settings.ai.enabled,
         provider: this.settings.ai.provider,
         hasKey: this.settings.ai.encryptedKey.length > 0,
+        keyRejected: this.keyRejected,
         keyHint: key ? `${key.slice(0, 6)}••••••` : '',
         model: this.aiModel(),
         titleStyle: this.aiTitleStyle()
@@ -98,6 +101,17 @@ export class SettingsStore {
     }
   }
 
+  /**
+   * Record whether the provider accepted a key. Answers for a key or provider
+   * that has since been replaced are ignored. Returns whether the status changed.
+   */
+  reportAiKey(provider: AiProvider, key: string, rejected: boolean): boolean {
+    if (provider !== this.settings.ai.provider || key !== this.aiKey()) return false
+    if (this.keyRejected === rejected) return false
+    this.keyRejected = rejected
+    return true
+  }
+
   setTheme(theme: Theme): void {
     this.settings = { ...this.settings, theme }
     this.applyTheme()
@@ -120,6 +134,9 @@ export class SettingsStore {
       } else {
         encryptedKey = PLAIN_PREFIX + Buffer.from(key, 'utf8').toString('base64')
       }
+    }
+    if (update.apiKey !== undefined || update.provider !== this.settings.ai.provider) {
+      this.keyRejected = false
     }
     // Switching provider resets the model to that provider's cheapest default
     // ("" resolves to the default); an explicit model choice always wins.
