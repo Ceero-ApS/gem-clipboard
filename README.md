@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.29
+## What's new — v0.2.30
+
+- **AI titles skip secrets** — likely keys, tokens and passwords are no longer sent to your AI provider.
+- **New Settings layout** — General, AI titles and Updates, each on its own page.
+
+### v0.2.29
 
 - **New look** — solid, neutral surfaces replace the glass, in light and dark.
 - **Much lighter in the background** — launching and sitting idle use far less CPU.
