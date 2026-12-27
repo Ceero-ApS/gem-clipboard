@@ -139,8 +139,8 @@ function openSettings(): void {
     return
   }
   const win = new BrowserWindow({
-    width: 460,
-    height: 640,
+    width: 700,
+    height: 490,
     center: true,
     resizable: false,
     minimizable: false,
