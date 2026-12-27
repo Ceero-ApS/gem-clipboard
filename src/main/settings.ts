@@ -139,7 +139,7 @@ export class SettingsStore {
   }
 
   private applyTheme(): void {
-    // Drives both the window vibrancy material and prefers-color-scheme in the renderer.
+    // Drives the window backgrounds and prefers-color-scheme in the renderer.
     nativeTheme.themeSource = this.settings.theme
   }
 

@@ -6,12 +6,12 @@ export interface KindMeta {
 }
 
 export const KIND_META: Record<ClipKind, KindMeta> = {
-  text: { label: 'Text', color: '#8e8e93' },
-  code: { label: 'Code', color: '#af52de' },
-  markdown: { label: 'Markdown', color: '#ff9f0a' },
-  link: { label: 'Link', color: '#34c759' },
-  color: { label: 'Color', color: '#ffd60a' },
-  image: { label: 'Image', color: '#0f9b8e' }
+  text: { label: 'Text', color: '#85858d' },
+  code: { label: 'Code', color: '#8f7bf0' },
+  markdown: { label: 'Markdown', color: '#d9822b' },
+  link: { label: 'Link', color: '#3d8ff0' },
+  color: { label: 'Color', color: '#d9578f' },
+  image: { label: 'Image', color: '#1f9d8f' }
 }
 
 export function timeAgo(timestamp: number): string {

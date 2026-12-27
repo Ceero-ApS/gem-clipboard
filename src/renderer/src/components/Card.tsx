@@ -40,7 +40,7 @@ interface CardProps {
   age: string
   /** Build the body on mount instead of waiting until it nears the viewport. */
   eager: boolean
-  /** Set when the card is shown inside a pinboard — colors the header like Paste. */
+  /** Set when the card is shown inside a pinboard: tints the kind icon. */
   boardColor: string | null
   selected: boolean
   editing: boolean
@@ -75,8 +75,8 @@ export const Card = memo(function Card({
   onRenamed,
   onEditCancel
 }: CardProps) {
-  const headerColor = boardColor ?? (item.kind === 'color' ? item.content : KIND_META[item.kind].color)
-  const setDragImage = useNameDragImage(item.title ?? KIND_META[item.kind].label, headerColor)
+  const kindColor = boardColor ?? KIND_META[item.kind].color
+  const setDragImage = useNameDragImage(item.title ?? KIND_META[item.kind].label, kindColor)
 
   // Bodies are the expensive part (highlighting, Markdown, image decoding) and
   // most of a long history is never scrolled to, so build them on approach.
@@ -101,6 +101,7 @@ export const Card = memo(function Card({
       ref={ref}
       className={`card${selected ? ' card--selected' : ''}${titling && !item.title ? ' card--titling' : ''}${copied ? ' card--copied' : ''}`}
       data-id={item.id}
+      style={{ '--kind': kindColor } as React.CSSProperties}
       draggable={!editing}
       onDragStart={(e) => {
         e.dataTransfer.setData('application/x-gem-item', item.id)
@@ -124,10 +125,6 @@ export const Card = memo(function Card({
     >
       <div
         className="card__header"
-        // Solid, not a translucent 82%→60% gradient: over the vibrancy window
-        // that let the desktop bleed through and washed every header into the
-        // same hazy tint, so the kind colours stopped reading as distinct.
-        style={{ background: headerColor }}
         onDoubleClick={(e) => {
           if (editing) return
           e.stopPropagation()
@@ -155,8 +152,8 @@ export const Card = memo(function Card({
           </span>
         ) : (
           <span className="card__kind" title={item.title ?? 'Double-click to rename'}>
-            {!item.title && <KindIcon kind={item.kind} size={12} className="card__kind-icon" />}
-            {item.title ?? kindTitle}
+            <KindIcon kind={item.kind} size={14} className="card__kind-icon" />
+            <span className="card__kind-label">{item.title ?? kindTitle}</span>
           </span>
         )}
         <button

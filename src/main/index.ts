@@ -6,6 +6,7 @@ import {
   ipcMain,
   Menu,
   nativeImage,
+  nativeTheme,
   Notification,
   screen,
   Tray
@@ -38,8 +39,8 @@ const PANEL_MARGIN = 14
 /**
  * Duration of the panel's enter/leave animation. The native window ramps its own
  * opacity across this window in lockstep with the child `.panel`'s CSS transition,
- * so its vibrancy/acrylic material never lingers as a bare rectangle around the
- * animating card. MUST stay in sync with the longest transition in styles.css
+ * so its background never lingers as a bare rectangle around the animating
+ * content. MUST stay in sync with the longest transition in styles.css
  * (`.panel { transition: transform 0.19s … }`).
  */
 const PANEL_ANIM_MS = 190
@@ -72,6 +73,13 @@ function migrateLegacyUserData(): void {
   }
 }
 
+/** Matches --bg in styles.css, so no other color shows before the first paint. */
+const WINDOW_BG = { light: '#f3f3f2', dark: '#151517' }
+
+function windowBackground(): string {
+  return nativeTheme.shouldUseDarkColors ? WINDOW_BG.dark : WINDOW_BG.light
+}
+
 let panel: BrowserWindow | null = null
 let settingsWin: BrowserWindow | null = null
 let onboardingWin: BrowserWindow | null = null
@@ -98,20 +106,7 @@ function createPanel(): BrowserWindow {
     fullscreenable: false,
     skipTaskbar: true,
     hasShadow: true,
-    // macOS gets real vibrancy; Windows 11 gets acrylic, older Windows the solid fallback.
-    ...(isMac
-      ? {
-          transparent: true,
-          // Adaptive frosted material so the panel is true glass in both light
-          // and dark (unlike the always-dark 'hud'); matches the Settings window.
-          vibrancy: 'sidebar' as const,
-          visualEffectState: 'active' as const,
-          roundedCorners: true
-        }
-      : {
-          backgroundColor: '#1c1917',
-          backgroundMaterial: 'acrylic' as const
-        }),
+    backgroundColor: windowBackground(),
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/index.mjs'),
       sandbox: false
@@ -154,9 +149,7 @@ function openSettings(): void {
     frame: false,
     skipTaskbar: true,
     show: false,
-    ...(isMac
-      ? { transparent: true, vibrancy: 'sidebar' as const, visualEffectState: 'active' as const, roundedCorners: true }
-      : { backgroundColor: '#1c1917', backgroundMaterial: 'acrylic' as const }),
+    backgroundColor: windowBackground(),
     webPreferences: { preload: join(import.meta.dirname, '../preload/index.mjs'), sandbox: false }
   })
   win.once('ready-to-show', () => {
@@ -203,9 +196,7 @@ function openOnboarding(): void {
     frame: false,
     skipTaskbar: true,
     show: false,
-    ...(isMac
-      ? { transparent: true, vibrancy: 'sidebar' as const, visualEffectState: 'active' as const, roundedCorners: true }
-      : { backgroundColor: '#1c1917', backgroundMaterial: 'acrylic' as const }),
+    backgroundColor: windowBackground(),
     webPreferences: { preload: join(import.meta.dirname, '../preload/index.mjs'), sandbox: false }
   })
   win.once('ready-to-show', () => {
@@ -252,8 +243,8 @@ function clearPanelFade(): void {
 /**
  * Step the panel window's own opacity from `from` to `to` over PANEL_ANIM_MS so
  * the native window fades in lockstep with the child `.panel`'s CSS transition,
- * instead of its vibrancy/acrylic material popping in or lingering around the
- * animating card. `setOpacity` isn't natively animatable, so ramp it in a few
+ * instead of its background popping in or lingering around the animating
+ * content. `setOpacity` isn't natively animatable, so ramp it in a few
  * steps; `done` fires once it reaches `to`.
  */
 function rampPanelOpacity(from: number, to: number, done?: () => void): void {
@@ -705,6 +696,11 @@ if (!gotLock) {
   })
 
   app.on('second-instance', () => showPanel())
+
+  // Windows stay open across a theme switch, so recolor their backgrounds too.
+  nativeTheme.on('updated', () => {
+    for (const win of BrowserWindow.getAllWindows()) win.setBackgroundColor(windowBackground())
+  })
 
   // Dismiss the UI only when focus leaves Gem entirely. Deferring lets the
   // newly-focused window register first, so moving focus between the panel and
