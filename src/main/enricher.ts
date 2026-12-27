@@ -1,6 +1,7 @@
 import type { ClipItem, TitlesProgress } from '../shared/types'
 import type { SettingsStore } from './settings'
 import type { HistoryStore } from './store'
+import { looksSecret } from './secrets'
 import {
   MIN_CHARS,
   buildPrompt,
@@ -15,6 +16,11 @@ const RECENT_TITLES = 5
 
 function enrichableKind(item: ClipItem): EnrichableKind | null {
   return item.kind === 'text' || item.kind === 'code' || item.kind === 'markdown' ? item.kind : null
+}
+
+/** Clips whose text must never reach an AI provider. */
+export function isSecret(item: ClipItem): boolean {
+  return item.concealed === true || looksSecret(item.content)
 }
 
 /**
@@ -90,7 +96,7 @@ export class Enricher {
   private schedule(item: ClipItem, force: boolean, inBatch = false): boolean {
     const kind = enrichableKind(item)
     if (!kind || item.content.length < MIN_CHARS) return false
-    if (this.inFlight.has(item.id)) return false
+    if (this.inFlight.has(item.id) || isSecret(item)) return false
 
     // Mark it immediately so the card shows a "naming…" shimmer even while the
     // request waits in the queue behind an earlier clip.
@@ -119,11 +125,7 @@ export class Enricher {
       return
     }
     try {
-      const recent = this.store
-        .state()
-        .items.filter((i) => i.id !== itemId && i.title)
-        .slice(0, RECENT_TITLES)
-        .map((i) => i.title!)
+      const recent = this.recentTitles(itemId)
       const prompt =
         buildPrompt(kind, this.settings.aiTitleStyle(), recent) + prepareSnippet(kind, content)
       const raw = await requestTitle(
@@ -144,6 +146,22 @@ export class Enricher {
     } finally {
       this.finish(itemId)
     }
+  }
+
+  /**
+   * Recent titles, sent along as style examples. Titles derived locally are the
+   * clip's own text (a copied password is its own title), so those stay here.
+   */
+  private recentTitles(excludeId: string): string[] {
+    const titles: string[] = []
+    for (const item of this.store.state().items) {
+      if (titles.length === RECENT_TITLES) break
+      if (item.id === excludeId || !item.title) continue
+      if (item.title === localTitle(item.kind, item.content)) continue
+      if (isSecret(item) || looksSecret(item.title)) continue
+      titles.push(item.title)
+    }
+    return titles
   }
 
   private finish(itemId: string): void {

@@ -261,7 +261,7 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
         <Row
           title="Name new clips automatically"
           htmlFor="ai-enabled"
-          hint="Sends the text of new clips to the provider below."
+          hint="Sends new clips to the provider below, but skips likely secrets."
         >
           <input
             id="ai-enabled"
