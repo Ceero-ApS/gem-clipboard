@@ -5,6 +5,10 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.31] — 2026-12-27
+
+- **AI titles: Gem tells you when your API key is rejected.** If Anthropic, OpenAI or Gemini refuses the key, Settings → AI titles now says so in red, and a red dot marks AI titles in the sidebar. Until now clips simply stopped getting titles. The message appears after the next clip that needs a title, and clears once a working key is saved.
+
 ## [0.2.30] — 2026-12-27
 
 - **Security: AI titles no longer send likely secrets.** With AI titles on, earlier versions sent copied private keys, API tokens and passwords to your AI provider like any other text. Short passwords could also be sent as examples alongside the next clip. Gem now skips clips that look like a key, token or password, and anything a password manager marks as concealed. If you copied secrets while AI titles were on, consider replacing them. Detection is by pattern, so an unlabeled password inside a longer text can still get through.
