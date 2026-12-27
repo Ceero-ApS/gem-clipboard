@@ -3,7 +3,7 @@ import type { AppState, Board, ClipItem, ClipKind, SettingsView } from '../../sh
 import { Card } from './components/Card'
 import { ClipboardIcon, PinIcon, SearchIcon, SettingsIcon } from './components/Icons'
 import { Preview } from './components/Preview'
-import { KIND_META } from './kinds'
+import { KIND_META, timeAgo } from './kinds'
 
 type TypeFilter = 'all' | 'pinned' | ClipKind
 
@@ -20,6 +20,29 @@ const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
   { key: 'color', label: 'Colors' },
   { key: 'image', label: 'Images' }
 ]
+
+/** Cards on screen when the panel opens (even on a wide display); built up front. */
+const EAGER_CARDS = 12
+
+/**
+ * Every state push is a fresh copy of the whole history. Keep the previous object
+ * for each unchanged clip so memoized cards skip re-rendering. An id's content
+ * never changes, so only the mutable fields need comparing.
+ */
+function reuseUnchanged(prev: AppState, next: AppState): AppState {
+  const known = new Map(prev.items.map((item) => [item.id, item]))
+  const items = next.items.map((item) => {
+    const old = known.get(item.id)
+    return old &&
+      old.title === item.title &&
+      old.boardId === item.boardId &&
+      old.pinned === item.pinned &&
+      old.copiedAt === item.copiedAt
+      ? old
+      : item
+  })
+  return { items, boards: next.boards }
+}
 
 export function App() {
   const [state, setState] = useState<AppState>({ items: [], boards: [] })
@@ -51,8 +74,9 @@ export function App() {
   useEffect(() => window.api.onTitlingChange((ids) => setTitlingIds(new Set(ids))), [])
 
   useEffect(() => {
-    void window.api.getState().then(setState)
-    return window.api.onStateChange(setState)
+    const update = (next: AppState): void => setState((prev) => reuseUnchanged(prev, next))
+    void window.api.getState().then(update)
+    return window.api.onStateChange(update)
   }, [])
 
   useEffect(() => window.api.onItemEdit(setEditingItemId), [])
@@ -155,12 +179,30 @@ export function App() {
   // Single click: put the clip on the system clipboard but keep the panel open.
   // It auto-hides on blur, so switching back to your app returns focus and you can
   // paste with ⌘V / Ctrl+V. A brief "Copied" flash confirms the click landed.
-  const grab = useCallback((item: ClipItem) => {
-    void window.api.copyItem(item.id)
-    setCopiedId(item.id)
+  const grab = useCallback((id: string) => {
+    void window.api.copyItem(id)
+    setCopiedId(id)
     if (copiedTimer.current) clearTimeout(copiedTimer.current)
     copiedTimer.current = setTimeout(() => setCopiedId(null), 1000)
   }, [])
+
+  // Stable card callbacks: a new function per render would defeat Card's memo().
+  const filteredRef = useRef(filtered)
+  useEffect(() => {
+    filteredRef.current = filtered
+  }, [filtered])
+  const selectItem = useCallback((id: string) => {
+    setSelectedIndex(Math.max(0, filteredRef.current.findIndex((i) => i.id === id)))
+  }, [])
+  const togglePin = useCallback((item: ClipItem) => {
+    void window.api.setPinned(item.id, !item.pinned)
+  }, [])
+  const showMenu = useCallback((id: string) => void window.api.showItemMenu(id), [])
+  const finishRename = useCallback((id: string, title: string) => {
+    setEditingItemId(null)
+    void window.api.renameItem(id, title)
+  }, [])
+  const cancelRename = useCallback(() => setEditingItemId(null), [])
 
   const selectTab = useCallback((boardId: string | null) => {
     setActiveBoardId(boardId)
@@ -368,21 +410,20 @@ export function App() {
             <Card
               key={item.id}
               item={item}
+              age={timeAgo(item.copiedAt)}
+              eager={i < EAGER_CARDS}
               boardColor={activeBoard?.color ?? null}
               selected={i === Math.min(selectedIndex, filtered.length - 1)}
               editing={editingItemId === item.id}
               titling={titlingIds.has(item.id)}
               copied={copiedId === item.id}
-              onSelect={() => setSelectedIndex(i)}
-              onActivate={() => grab(item)}
-              onTogglePin={() => void window.api.setPinned(item.id, !item.pinned)}
-              onContextMenu={() => void window.api.showItemMenu(item.id)}
-              onStartRename={() => setEditingItemId(item.id)}
-              onRenamed={(title) => {
-                setEditingItemId(null)
-                void window.api.renameItem(item.id, title)
-              }}
-              onEditCancel={() => setEditingItemId(null)}
+              onSelect={selectItem}
+              onActivate={grab}
+              onTogglePin={togglePin}
+              onContextMenu={showMenu}
+              onStartRename={setEditingItemId}
+              onRenamed={finishRename}
+              onEditCancel={cancelRename}
             />
           ))}
         </div>

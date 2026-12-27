@@ -120,6 +120,10 @@ function createPanel(): BrowserWindow {
 
   win.setAlwaysOnTop(true, 'pop-up-menu')
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })
+  // On quit the panel can go before Settings, whose close handler still talks to it.
+  win.on('closed', () => {
+    panel = null
+  })
   // Auto-hide is handled app-wide (see the browser-window-blur handler) so it
   // still fires when focus leaves Gem from the Settings window, not just the panel.
 
@@ -289,6 +293,9 @@ function showPanel(): void {
   // user re-triggers show right after dismiss) instead of snapping to 0 first.
   const currentOpacity = panel.isVisible() ? panel.getOpacity() : 0
   const appearing = currentOpacity < 0.99
+  // Pick up a copy made since the last poll tick, so it's there on open.
+  watcher.poll()
+  flushStale()
   panel.show()
   panel.focus()
   // The renderer runs the GPU-composited enter transition on this signal.
@@ -358,8 +365,21 @@ function maybeShowWelcome(): void {
   }
 }
 
+/** Panel updates held back while it is hidden; flushStale() delivers them. */
+let stateStale = false
+let staleTitlingIds: string[] | null = null
+
+/**
+ * Push the history to the panel. The payload is every clip including thumbnails,
+ * so while the panel is hidden this only marks it stale: serializing and
+ * re-rendering a window nobody sees on every copy is wasted CPU and GPU.
+ */
 function broadcastState(): void {
-  panel?.webContents.send('state:changed', store.state())
+  if (!panel?.isVisible()) {
+    stateStale = true
+    return
+  }
+  panel.webContents.send('state:changed', store.state())
 }
 
 function broadcastProgress(progress: TitlesProgress | null): void {
@@ -369,7 +389,19 @@ function broadcastProgress(progress: TitlesProgress | null): void {
 }
 
 function broadcastTitling(ids: string[]): void {
-  panel?.webContents.send('titling:changed', ids)
+  if (!panel?.isVisible()) {
+    staleTitlingIds = ids
+    return
+  }
+  panel.webContents.send('titling:changed', ids)
+}
+
+/** Deliver what was held back while hidden; runs before the window shows. */
+function flushStale(): void {
+  if (stateStale) panel?.webContents.send('state:changed', store.state())
+  if (staleTitlingIds) panel?.webContents.send('titling:changed', staleTitlingIds)
+  stateStale = false
+  staleTitlingIds = null
 }
 
 function broadcastUpdate(state: UpdateState): void {
@@ -692,5 +724,6 @@ if (!gotLock) {
   app.on('will-quit', () => {
     globalShortcut.unregisterAll()
     watcher.stop()
+    store.flush()
   })
 }

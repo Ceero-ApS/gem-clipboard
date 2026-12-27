@@ -1,8 +1,8 @@
 import DOMPurify from 'dompurify'
-import hljs from 'highlight.js'
 import { marked } from 'marked'
 import { useMemo } from 'react'
 import type { ClipItem } from '../../../shared/types'
+import { highlightFull } from '../highlight'
 import { KIND_META, timeAgo } from '../kinds'
 
 interface PreviewProps {
@@ -52,10 +52,7 @@ function PreviewBody({ item }: { item: ClipItem }) {
 }
 
 function HighlightedCode({ content }: { content: string }) {
-  const html = useMemo(
-    () => DOMPurify.sanitize(hljs.highlightAuto(content.slice(0, 20_000)).value),
-    [content]
-  )
+  const html = useMemo(() => highlightFull(content.slice(0, 20_000)), [content])
   return (
     <pre className="preview__code">
       <code dangerouslySetInnerHTML={{ __html: html }} />

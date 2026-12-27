@@ -1,4 +1,4 @@
-import { clipboard, nativeImage } from 'electron'
+import { clipboard, nativeImage, powerMonitor } from 'electron'
 import { createHash, randomUUID } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -7,6 +7,15 @@ import type { ClipItem } from '../shared/types'
 import type { HistoryStore } from './store'
 
 const POLL_MS = 400
+/** Copying takes a keypress or click, so poll far less while nobody is at the machine. */
+const IDLE_POLL_MS = 2000
+const IDLE_AFTER_S = 60
+/**
+ * Encoded image formats to read straight off the clipboard, cheapest first. Names
+ * are platform-specific; one that isn't on the clipboard reads as an empty buffer.
+ */
+const RAW_IMAGE_FORMATS =
+  process.platform === 'darwin' ? ['public.png', 'public.tiff'] : ['PNG']
 const MAX_TEXT_LENGTH = 100_000
 const THUMB_HEIGHT = 320
 
@@ -21,12 +30,13 @@ export class ClipboardWatcher {
 
   start(): void {
     // Seed the hash so whatever is already on the clipboard at launch is captured once.
-    this.timer = setInterval(() => this.poll(), POLL_MS)
     this.poll()
+    const idle = powerMonitor.getSystemIdleTime() >= IDLE_AFTER_S
+    this.timer = setTimeout(() => this.start(), idle ? IDLE_POLL_MS : POLL_MS)
   }
 
   stop(): void {
-    if (this.timer) clearInterval(this.timer)
+    if (this.timer) clearTimeout(this.timer)
     this.timer = null
   }
 
@@ -38,15 +48,26 @@ export class ClipboardWatcher {
   private currentHash(): string {
     const text = clipboard.readText()
     if (text.trim().length > 0) return hash(`t:${text}`)
-    const image = clipboard.readImage()
-    // Raw bitmap, not toPNG(): this runs every poll tick and PNG's DEFLATE pass
-    // is expensive enough on a multi-megapixel image to keep the CPU from ever
-    // idling for as long as an image sits on the clipboard (real battery drain).
-    if (!image.isEmpty()) return hash(image.toBitmap())
-    return ''
+    return this.imageHash()
   }
 
-  private poll(): void {
+  /**
+   * Fingerprint of the clipboard image, '' when there is none. Runs every poll
+   * tick for as long as an image sits on the clipboard, so it hashes the encoded
+   * bytes as they are: decoding a multi-megapixel screenshot (readImage) just to
+   * learn that nothing changed is a constant battery drain.
+   */
+  private imageHash(): string {
+    for (const format of RAW_IMAGE_FORMATS) {
+      const raw = clipboard.readBuffer(format)
+      if (raw.length > 0) return hash(raw)
+    }
+    const image = clipboard.readImage()
+    return image.isEmpty() ? '' : hash(image.toBitmap())
+  }
+
+  /** Capture whatever is new on the clipboard right now. */
+  poll(): void {
     try {
       const text = clipboard.readText()
       if (text.trim().length > 0) {
@@ -57,14 +78,12 @@ export class ClipboardWatcher {
         return
       }
 
+      const h = this.imageHash()
+      if (h === '' || h === this.lastHash) return
+      this.lastHash = h
+      // Only pay for decoding and PNG-encoding once an actual change is confirmed.
       const image = clipboard.readImage()
-      if (!image.isEmpty()) {
-        const h = hash(image.toBitmap())
-        if (h === this.lastHash) return
-        this.lastHash = h
-        // Only pay the PNG-encode cost once an actual change is confirmed.
-        this.captureImage(image.toPNG())
-      }
+      if (!image.isEmpty()) this.captureImage(image.toPNG())
     } catch (err) {
       console.error('Clipboard poll failed:', err)
     }

@@ -12,6 +12,8 @@ import {
 } from '../shared/types'
 
 const MAX_ITEMS = 500
+/** Each save rewrites the whole file, thumbnails included, so batch them. */
+const SAVE_DELAY_MS = 2000
 
 export class HistoryStore {
   private items: ClipItem[] = []
@@ -50,18 +52,24 @@ export class HistoryStore {
   }
 
   private scheduleSave(): void {
-    if (this.saveTimer) clearTimeout(this.saveTimer)
-    this.saveTimer = setTimeout(() => {
-      this.saveTimer = null
-      try {
-        writeFileSync(
-          this.filePath,
-          JSON.stringify({ version: 2, boards: this.boards, items: this.items })
-        )
-      } catch (err) {
-        console.error('Failed to save history:', err)
-      }
-    }, 300)
+    // Not restarted by later changes: a steady stream of them (a title batch)
+    // must not postpone the save indefinitely.
+    this.saveTimer ??= setTimeout(() => this.flush(), SAVE_DELAY_MS)
+  }
+
+  /** Write pending changes now. Called on quit so the save delay can't lose any. */
+  flush(): void {
+    if (!this.saveTimer) return
+    clearTimeout(this.saveTimer)
+    this.saveTimer = null
+    try {
+      writeFileSync(
+        this.filePath,
+        JSON.stringify({ version: 2, boards: this.boards, items: this.items })
+      )
+    } catch (err) {
+      console.error('Failed to save history:', err)
+    }
   }
 
   state(): AppState {
