@@ -2,9 +2,9 @@ export const SITE_URL = 'https://www.gemclipboard.app'
 export const REPO_URL = 'https://github.com/Ceero-ApS/gem-clipboard'
 export const MAC_URL = `${REPO_URL}/releases/latest/download/Gem-macOS-universal.zip`
 export const WIN_URL = `${REPO_URL}/releases/latest/download/Gem-Windows-Setup.exe`
-export const VERSION = '0.2.28'
+export const VERSION = '0.2.29'
 /** Ships in the SoftwareApplication JSON-LD as dateModified. Bump with VERSION. */
-export const VERSION_DATE = '2026-10-21'
+export const VERSION_DATE = '2026-12-27'
 
 /** Gem's maker, for attribution, authorship metadata and the Organization JSON-LD. */
 export const MAKER = 'Ceero'
@@ -34,7 +34,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does Gem work on Windows?',
-    a: 'Yes. Gem ships native builds for both macOS and Windows (x64). The Windows version uses an acrylic panel on Windows 11 and opens with Ctrl+Alt+V (Windows reserves Ctrl+Shift+V for paste-as-plain-text).'
+    a: 'Yes. Gem ships native builds for both macOS and Windows (x64). The Windows version opens with Ctrl+Alt+V (Windows reserves Ctrl+Shift+V for paste-as-plain-text).'
   },
   {
     q: 'Does Gem run on Intel Macs?',
