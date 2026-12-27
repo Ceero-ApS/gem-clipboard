@@ -22,7 +22,11 @@
 
 ---
 
-## What's new — v0.2.30
+## What's new — v0.2.31
+
+- **See when your AI key is rejected** — Settings → AI titles says so, instead of clips silently going unnamed.
+
+### v0.2.30
 
 - **AI titles skip secrets** — likely keys, tokens and passwords are no longer sent to your AI provider.
 - **New Settings layout** — General, AI titles and Updates, each on its own page.
