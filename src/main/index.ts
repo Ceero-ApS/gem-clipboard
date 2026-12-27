@@ -26,7 +26,7 @@ import {
   type TitlesProgress,
   type UpdateState
 } from '../shared/types'
-import { Enricher } from './enricher'
+import { Enricher, isSecret } from './enricher'
 import { SettingsStore } from './settings'
 import { HistoryStore } from './store'
 import { createTrayIcon } from './trayIcon'
@@ -461,7 +461,7 @@ function showItemMenu(id: string): void {
     { label: 'Paste', click: () => pasteItem(item) },
     { label: 'Copy', click: () => writeItemToClipboard(item) },
     { label: 'Rename…', click: () => panel?.webContents.send('item:edit', id) },
-    ...(settings.aiEnabled() && ['text', 'code', 'markdown'].includes(item.kind)
+    ...(settings.aiEnabled() && ['text', 'code', 'markdown'].includes(item.kind) && !isSecret(item)
       ? [{ label: 'Regenerate title', click: () => enricher.regenerate(id) }]
       : []),
     { type: 'separator' },

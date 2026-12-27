@@ -16,6 +16,11 @@ const IDLE_AFTER_S = 60
  */
 const RAW_IMAGE_FORMATS =
   process.platform === 'darwin' ? ['public.png', 'public.tiff'] : ['PNG']
+/** Set by password managers on what they copy: nspasteboard.org on macOS, Microsoft's on Windows. */
+const CONCEALED_FORMATS =
+  process.platform === 'darwin'
+    ? ['org.nspasteboard.ConcealedType']
+    : ['ExcludeClipboardContentFromMonitorProcessing', 'Clipboard Viewer Ignore']
 const MAX_TEXT_LENGTH = 100_000
 const THUMB_HEIGHT = 320
 
@@ -96,6 +101,7 @@ export class ClipboardWatcher {
       kind: classifyText(content),
       content,
       chars: text.length,
+      ...(CONCEALED_FORMATS.some((f) => clipboard.has(f)) ? { concealed: true } : {}),
       pinned: false,
       copiedAt: Date.now()
     }

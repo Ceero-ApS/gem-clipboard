@@ -90,6 +90,7 @@ export class HistoryStore {
     const existing = this.items.find((i) => i.kind === item.kind && i.content === item.content)
     if (existing) {
       existing.copiedAt = item.copiedAt
+      if (item.concealed) existing.concealed = true
       this.items = [existing, ...this.items.filter((i) => i.id !== existing.id)]
     } else {
       this.items = [item, ...this.items]

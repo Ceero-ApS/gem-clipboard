@@ -37,6 +37,8 @@ export const clipItemSchema = z.object({
   height: z.number().optional(),
   /** Character count for text kinds. */
   chars: z.number().optional(),
+  /** The copying app marked this as secret (password managers do). */
+  concealed: z.boolean().optional(),
   pinned: z.boolean(),
   copiedAt: z.number()
 })
