@@ -5,6 +5,14 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.29] — 2026-12-27
+
+- **New look.** The translucent glass is gone, replaced by solid, neutral surfaces with thin borders in both light and dark. Cards show a small colored icon for the clip type instead of a colored title bar, and green is the one accent color. The panel, preview, Settings and the welcome window all match.
+- **Much lighter in the background.** Gem no longer renders your history while the panel is hidden, checks the clipboard less often once your computer has been idle for a minute, and no longer decodes a copied image again on every check. Launching and sitting idle use far less CPU.
+- **Cleaner borders.** Cards and the search field no longer have a doubled top edge, and the panel's outline is no longer cut off at the corners.
+- **Code highlighting now covers common languages only.** Clips in rarer languages may show without colors.
+- **Fixed an "Object has been destroyed" error** when Gem was forced to exit with Settings open.
+
 ## [0.2.28] — 2026-10-21
 
 - **"Update all titles" now shows its progress.** While a batch runs, Settings → AI titles shows a bar with a running count ("Updating titles · 120 / 435"), and the button stays disabled until it finishes. The progress is kept by the app itself, so closing and reopening Settings mid-run picks the bar back up.

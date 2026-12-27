@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.28
+## What's new — v0.2.29
+
+- **New look** — solid, neutral surfaces replace the glass, in light and dark.
+- **Much lighter in the background** — launching and sitting idle use far less CPU.
+
+### v0.2.28
 
 - **"Update all titles" shows its progress** — a bar with a running count that survives closing and reopening Settings.
 - **Tidier AI-titles settings** — the re-title button now sits with the other title options.
