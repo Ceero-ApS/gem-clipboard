@@ -17,3 +17,15 @@ Clipboard manager for macOS and Windows (Electron). See AGENTS.md for commands a
   [OpenAI Platform](https://mobbin.com/screens/5ee492d6-e7a3-40b1-bda8-39b786aaa311) for Settings.
 - Rejected after rendering both: captions beneath cards (less room for content) and
   kind-tinted cards (muddy in dark mode, compete with syntax colors).
+
+### 2026-12-27: Settings is a sidebar plus grouped rows
+
+- One pane at a time (General, AI titles, Updates) instead of one long scroll. Every
+  setting is a row in a bordered group: name and hint left, one control right.
+  Changes save immediately, so the window has a close button and no "Done".
+- A new setting goes in an existing group; add a pane only when it fits none.
+- References (Mobbin):
+  [ChatGPT](https://mobbin.com/screens/396e6b9f-9eaf-4a3b-94a6-bc2a8f898331) and
+  [Microsoft Copilot](https://mobbin.com/screens/6b2ff76b-aeea-47aa-a184-ccbe6f35b26d) for the sidebar,
+  [Microsoft Teams](https://mobbin.com/screens/31f112a6-8329-4475-a70c-a27ff030b53c) for the groups,
+  [Langdock](https://mobbin.com/screens/3255e6bd-ff69-477f-9762-ef14f56b35cc) for provider and key rows.
