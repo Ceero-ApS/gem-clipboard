@@ -287,8 +287,15 @@ function showPanel(): void {
   // Pick up a copy made since the last poll tick, so it's there on open.
   watcher.poll()
   flushStale()
-  panel.show()
-  panel.focus()
+  if (settingsWin?.isVisible()) {
+    // Showing a window raises it, so put Settings back in front of the panel.
+    panel.showInactive()
+    settingsWin.show()
+    settingsWin.focus()
+  } else {
+    panel.show()
+    panel.focus()
+  }
   // The renderer runs the GPU-composited enter transition on this signal.
   panel.webContents.send('panel:shown')
   if (appearing) rampPanelOpacity(currentOpacity, 1)
