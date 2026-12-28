@@ -5,6 +5,14 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.36] — 2026-12-28
+
+- **AI titles through OpenRouter.** Settings → AI titles has a new service, OpenRouter, with a dropdown of six very cheap models that read text and images.
+- **Titles for images.** With OpenRouter chosen, copied images and screenshots get titles too. Gem can't spot secrets inside images, so every new image is sent while it is on. OpenAI, Gemini and Anthropic still never receive images.
+- **One API key per service.** Each AI service keeps its own saved key. Before, switching service reused the old key with the new one.
+- **Settings finds newer updates.** Gem now checks each time you open Settings, so a newer version replaces one it found earlier.
+- **Gem is now credited to WhatItShouldCost.** The app, its updates and your data stay the same.
+
 ## [0.2.35] — 2026-12-28
 
 - **Settings stays in front.** Opening Gem while Settings was open put the panel on top of it. The panel now opens behind Settings.
