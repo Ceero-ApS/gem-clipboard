@@ -194,8 +194,8 @@ export default async function Page() {
               <div className="trust__row">
                 <h3>AI titles, your key</h3>
                 <p>
-                  Optional: name clips automatically with your own OpenAI, Gemini or Anthropic API
-                  key. Stored encrypted on-device, off by default, and the only network calls the
+                  Optional: name clips automatically with your own OpenAI, Gemini, Anthropic
+                  or OpenRouter API key. Stored encrypted on-device, off by default, and the only network calls the
                   app ever makes.
                 </p>
               </div>

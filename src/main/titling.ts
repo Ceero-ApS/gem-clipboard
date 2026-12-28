@@ -3,14 +3,14 @@ import type { AiProvider, ClipKind, TitleStyle } from '../shared/types'
 
 // Pure (no Electron) so scripts/title-eval.ts can drive the same code path.
 
-export type EnrichableKind = 'text' | 'code' | 'markdown'
+export type EnrichableKind = 'text' | 'code' | 'markdown' | 'image'
 
 export const MIN_CHARS = 20
 const SNIPPET_MAX = 2500
 const SNIPPET_HEAD = 1800
 const TIMEOUT_MS = 20_000
 const ONE_LINER_MAX = 40
-const BAD_TITLES = new Set(['text', 'code', 'snippet', 'untitled', 'clipboard', 'content', 'markdown'])
+const BAD_TITLES = new Set(['text', 'code', 'snippet', 'untitled', 'clipboard', 'content', 'markdown', 'image', 'screenshot'])
 
 const KIND_HINT: Record<EnrichableKind, string> = {
   text:
@@ -23,7 +23,11 @@ const KIND_HINT: Record<EnrichableKind, string> = {
     '"Postgres users table migration", "Docker build and push script".',
   markdown:
     'This is a Markdown document. Name its subject, drawing on its heading or first section. ' +
-    'Examples: "Q3 launch checklist", "Auth service API reference".'
+    'Examples: "Q3 launch checklist", "Auth service API reference".',
+  image:
+    'This is a copied image, often a screenshot. Name what it shows, using the app, page, person, ' +
+    'object or the most telling visible text. Examples: "Stripe payout settings page", ' +
+    '"Login form validation error", "Golden retriever on a beach".'
 }
 
 const STYLE_HINT: Record<TitleStyle, string> = {
@@ -45,7 +49,7 @@ export function buildPrompt(kind: EnrichableKind, style: TitleStyle, recent: str
     ` The title must be ${STYLE_HINT[style]}, in sentence case, in the same language as the clip, ` +
     'with no quotes and no trailing punctuation. ' +
     'Reply with ONLY a JSON object: {"title": "<the title>"}\n\n' +
-    'Name this snippet:\n\n'
+    (kind === 'image' ? 'Name the attached image.' : 'Name this snippet:\n\n')
   )
 }
 
@@ -131,7 +135,9 @@ export async function requestTitle(
   provider: AiProvider,
   model: string,
   key: string,
-  prompt: string
+  prompt: string,
+  /** Data URL of the clip's image; only OpenRouter takes one. */
+  image?: string
 ): Promise<string> {
   switch (provider) {
     case 'anthropic': {
@@ -158,6 +164,35 @@ export async function requestTitle(
         signal: AbortSignal.timeout(TIMEOUT_MS)
       })
       if (!res.ok) throw await httpError('OpenAI', res)
+      const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
+      return data.choices?.[0]?.message?.content ?? ''
+    }
+    case 'openrouter': {
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          reasoning: { enabled: false },
+          max_tokens: 256,
+          response_format: { type: 'json_object' },
+          // Skip hosts that may store or train on what they're sent.
+          provider: { data_collection: 'deny' },
+          messages: [
+            {
+              role: 'user',
+              content: image
+                ? [
+                    { type: 'text', text: prompt },
+                    { type: 'image_url', image_url: { url: image } }
+                  ]
+                : prompt
+            }
+          ]
+        }),
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+      })
+      if (!res.ok) throw await httpError('OpenRouter', res)
       const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
       return data.choices?.[0]?.message?.content ?? ''
     }

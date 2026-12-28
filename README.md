@@ -123,7 +123,7 @@ taskbar window.
   templates). Drag a card onto a board tab or use the right-click menu. Boarded items
   are kept forever.
 - **AI titles (bring your own key)** — optionally name new clips automatically with your
-  own OpenAI, Gemini, or Anthropic API key. Off by default; the key is stored encrypted
+  own OpenAI, Gemini, Anthropic, or OpenRouter API key. OpenRouter can name images too. Off by default; the key is stored encrypted
   on-device and used only to title clips. A shimmering “Naming…” label shows while a
   title is generated.
 - **Retention** — unpinned history is deleted after 7 days by default; choose anything

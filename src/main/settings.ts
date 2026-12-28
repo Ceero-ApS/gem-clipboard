@@ -124,7 +124,14 @@ export class SettingsStore {
   }
 
   setAi(update: AiUpdate): void {
+    const previous = this.settings.ai.provider
+    const otherKeys = { ...this.settings.ai.otherKeys }
     let encryptedKey = this.settings.ai.encryptedKey
+    if (update.provider !== previous) {
+      otherKeys[previous] = encryptedKey
+      encryptedKey = otherKeys[update.provider] ?? ''
+      delete otherKeys[update.provider]
+    }
     if (update.apiKey !== undefined) {
       const key = update.apiKey.trim()
       if (key.length === 0) {
@@ -135,12 +142,12 @@ export class SettingsStore {
         encryptedKey = PLAIN_PREFIX + Buffer.from(key, 'utf8').toString('base64')
       }
     }
-    if (update.apiKey !== undefined || update.provider !== this.settings.ai.provider) {
+    if (update.apiKey !== undefined || update.provider !== previous) {
       this.keyRejected = false
     }
     // Switching provider resets the model to that provider's cheapest default
     // ("" resolves to the default); an explicit model choice always wins.
-    let model = update.provider === this.settings.ai.provider ? this.settings.ai.model : ''
+    let model = update.provider === previous ? this.settings.ai.model : ''
     if (update.model !== undefined) model = update.model
     this.settings = {
       ...this.settings,
@@ -148,6 +155,7 @@ export class SettingsStore {
         enabled: update.enabled,
         provider: update.provider,
         encryptedKey,
+        otherKeys,
         model,
         titleStyle: update.titleStyle ?? this.settings.ai.titleStyle
       }

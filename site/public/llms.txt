@@ -35,7 +35,7 @@
 - Configurable retention: unpinned history is deleted after 7 days by default
   (adjustable from 1 day to forever). Pinned and pinboard items are always kept.
 - Optional AI titles (BYOK): name new clips automatically with your own OpenAI,
-  Gemini, or Anthropic API key. Off by default; the key is stored encrypted
+  Gemini, Anthropic, or OpenRouter API key. Off by default; the key is stored encrypted
   on-device and used only to title clips.
 - Signed and notarized on macOS, so it opens with no Gatekeeper warning. In-app
   auto-update is built in.
