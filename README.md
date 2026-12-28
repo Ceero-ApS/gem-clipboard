@@ -22,7 +22,11 @@
 
 ---
 
-## What's new — v0.2.31
+## What's new — v0.2.32
+
+- **Settings remembers updates** — a version found or downloaded while Settings was closed is there when you open it.
+
+### v0.2.31
 
 - **See when your AI key is rejected** — Settings → AI titles says so, instead of clips silently going unnamed.
 

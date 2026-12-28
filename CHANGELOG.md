@@ -5,6 +5,10 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.32] — 2026-12-28
+
+- **Settings remembers updates.** If Gem found or downloaded a new version while Settings was closed, Settings → Updates now shows it when you open it, with "Download" or "Restart & update" ready. Until now it went back to "Check for updates", so a waiting update was easy to miss.
+
 ## [0.2.31] — 2026-12-27
 
 - **AI titles: Gem tells you when your API key is rejected.** If Anthropic, OpenAI or Gemini refuses the key, Settings → AI titles now says so in red, and a red dot marks AI titles in the sidebar. Until now clips simply stopped getting titles. The message appears after the next clip that needs a title, and clears once a working key is saved.
