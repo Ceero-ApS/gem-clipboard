@@ -269,6 +269,8 @@ export interface GemApi {
   openPanel: () => Promise<void>
   /** The running app version (e.g. "0.2.7"). */
   appVersion: () => Promise<string>
+  /** The update status to show when a window opens. */
+  getUpdateState: () => Promise<UpdateState>
   /** Ask the main process to check GitHub for a newer release. */
   checkForUpdate: () => Promise<void>
   /** Download the available update in the background. */

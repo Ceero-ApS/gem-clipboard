@@ -210,6 +210,7 @@ export function createMockApi(): GemApi {
     closeOnboarding: () => Promise.resolve(),
     openPanel: () => Promise.resolve(),
     appVersion: () => Promise.resolve('0.0.0-dev'),
+    getUpdateState: () => Promise.resolve({ status: 'idle' }),
     checkForUpdate: () => Promise.resolve(),
     downloadUpdate: () => Promise.resolve(),
     installUpdate: () => Promise.resolve(),

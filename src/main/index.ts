@@ -30,7 +30,7 @@ import { Enricher, isSecret } from './enricher'
 import { SettingsStore } from './settings'
 import { HistoryStore } from './store'
 import { createTrayIcon } from './trayIcon'
-import { checkForUpdate, downloadUpdate, initUpdater, installUpdate } from './updater'
+import { checkForUpdate, downloadUpdate, initUpdater, installUpdate, updateState } from './updater'
 import { ClipboardWatcher } from './watcher'
 
 const PANEL_HEIGHT = 380
@@ -651,6 +651,7 @@ function registerIpc(): void {
   ipcMain.handle('onboarding:close', () => closeOnboarding())
 
   ipcMain.handle('app:version', () => app.getVersion())
+  ipcMain.handle('update:state', () => updateState())
   ipcMain.handle('update:check', () => checkForUpdate())
   ipcMain.handle('update:download', () => downloadUpdate())
   ipcMain.handle('update:install', () => installUpdate())
