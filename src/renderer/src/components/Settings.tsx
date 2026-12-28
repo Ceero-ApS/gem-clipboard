@@ -10,7 +10,8 @@ import {
   type TitlesProgress,
   type SettingsView,
   type Theme,
-  type UpdateState
+  type UpdateState,
+  titlesImages
 } from '../../../shared/types'
 import { CloseIcon, DownloadIcon, MonitorIcon, MoonIcon, SettingsIcon, SparkleIcon, SunIcon } from './Icons'
 
@@ -46,7 +47,8 @@ const THEME_OPTIONS: { value: Theme; label: string; Icon: typeof SunIcon }[] = [
 const PROVIDERS: { value: AiProvider; label: string }[] = [
   { value: 'openai', label: 'OpenAI' },
   { value: 'gemini', label: 'Gemini' },
-  { value: 'anthropic', label: 'Anthropic' }
+  { value: 'anthropic', label: 'Anthropic' },
+  { value: 'openrouter', label: 'OpenRouter' }
 ]
 
 type Pane = 'general' | 'ai' | 'updates'
@@ -240,6 +242,7 @@ function GeneralPane({
 
 function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: SettingsProps) {
   const { ai } = settings
+  const images = titlesImages(ai.provider)
   const keyRef = useRef<HTMLInputElement>(null)
   const [keyDirty, setKeyDirty] = useState(false)
   const [regen, setRegen] = useState<string | null>(null)
@@ -260,7 +263,7 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
   const updateAll = (): void => {
     if (
       !window.confirm(
-        'Replace the titles of ALL clips, including ones you renamed? Uses one API call per text, code or Markdown clip.'
+        `Replace the titles of ALL clips, including ones you renamed? Uses one API call per text, code${images ? ', Markdown or image' : ' or Markdown'} clip.`
       )
     )
       return
@@ -276,7 +279,11 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
         <Row
           title="Name new clips automatically"
           htmlFor="ai-enabled"
-          hint="Sends new clips to the provider below, but skips likely secrets."
+          hint={
+            images
+              ? 'Sends new clips and images to the provider below. Skips likely secrets in text, but can’t spot them in images.'
+              : 'Sends new clips to the provider below, but skips likely secrets.'
+          }
         >
           <input
             id="ai-enabled"
@@ -297,7 +304,11 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
             onChange={(provider) => submitAi({ provider })}
           />
         </Row>
-        <Row title="Model" htmlFor="ai-model">
+        <Row
+          title="Model"
+          htmlFor="ai-model"
+          hint={images ? 'Low-cost, and can read images.' : undefined}
+        >
           <select
             id="ai-model"
             className="settings__select"

@@ -1,4 +1,5 @@
-import type { ClipItem, TitlesProgress } from '../shared/types'
+import { nativeImage } from 'electron'
+import { titlesImages, type AiProvider, type ClipItem, type TitlesProgress } from '../shared/types'
 import type { SettingsStore } from './settings'
 import type { HistoryStore } from './store'
 import { looksSecret } from './secrets'
@@ -15,13 +16,29 @@ import {
 
 const RECENT_TITLES = 5
 
-function enrichableKind(item: ClipItem): EnrichableKind | null {
+/** Longest side of an image sent for titling: screenshot text stays legible, uploads small. */
+const IMAGE_MAX = 1024
+
+function enrichableKind(item: ClipItem, provider: AiProvider): EnrichableKind | null {
+  if (item.kind === 'image') return titlesImages(provider) ? 'image' : null
   return item.kind === 'text' || item.kind === 'code' || item.kind === 'markdown' ? item.kind : null
 }
 
-/** Clips whose text must never reach an AI provider. */
-export function isSecret(item: ClipItem): boolean {
-  return item.concealed === true || looksSecret(item.content)
+/** The stored PNG, scaled down, as a data URL; null when the file is gone or unreadable. */
+function loadImage(path: string): string | null {
+  const image = nativeImage.createFromPath(path)
+  if (image.isEmpty()) return null
+  const { width, height } = image.getSize()
+  if (Math.max(width, height) <= IMAGE_MAX) return image.toDataURL()
+  return image.resize(width > height ? { width: IMAGE_MAX } : { height: IMAGE_MAX }).toDataURL()
+}
+
+/**
+ * Clips that must never reach an AI provider. An image's content is a file path,
+ * so what it shows can't be checked.
+ */
+function isSecret(item: ClipItem): boolean {
+  return item.concealed === true || (item.kind !== 'image' && looksSecret(item.content))
 }
 
 /**
@@ -52,6 +69,15 @@ export class Enricher {
     return this.batchTotal > 0
       ? { total: this.batchTotal, done: this.batchTotal - this.batchIds.size }
       : null
+  }
+
+  /** Whether a clip can be titled by the chosen provider. */
+  canTitle(item: ClipItem): boolean {
+    return (
+      this.settings.aiEnabled() &&
+      enrichableKind(item, this.settings.aiProvider()) !== null &&
+      !isSecret(item)
+    )
   }
 
   maybeEnrich(item: ClipItem): void {
@@ -96,7 +122,7 @@ export class Enricher {
   }
 
   private schedule(item: ClipItem, force: boolean, inBatch = false): boolean {
-    const kind = enrichableKind(item)
+    const kind = enrichableKind(item, this.settings.aiProvider())
     if (!kind || item.content.length < MIN_CHARS) return false
     if (this.inFlight.has(item.id) || isSecret(item)) return false
 
@@ -127,14 +153,21 @@ export class Enricher {
       return
     }
     const provider = this.settings.aiProvider()
+    // The provider may have changed while an image waited in the queue.
+    const image = kind === 'image' && titlesImages(provider) ? loadImage(content) : null
+    if (kind === 'image' && !image) {
+      this.finish(itemId)
+      return
+    }
     const reportKey = (rejected: boolean): void => {
       if (this.settings.reportAiKey(provider, key, rejected)) this.onKeyStatus()
     }
     try {
       const recent = this.recentTitles(itemId)
       const prompt =
-        buildPrompt(kind, this.settings.aiTitleStyle(), recent) + prepareSnippet(kind, content)
-      const raw = await requestTitle(provider, this.settings.aiModel(), key, prompt)
+        buildPrompt(kind, this.settings.aiTitleStyle(), recent) +
+        (image ? '' : prepareSnippet(kind, content))
+      const raw = await requestTitle(provider, this.settings.aiModel(), key, prompt, image ?? undefined)
       reportKey(false)
       const title = parseTitle(raw)
       if (!title) return

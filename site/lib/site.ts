@@ -58,7 +58,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does Gem use AI, and do I need an API key?',
-    a: 'AI titles are optional and off by default. If you enable them, Gem names new clips automatically using your own OpenAI, Gemini, or Anthropic API key. The key is stored encrypted on your device and used only to title clips.'
+    a: 'AI titles are optional and off by default. If you enable them, Gem names new clips automatically using your own OpenAI, Gemini, Anthropic, or OpenRouter API key. The key is stored encrypted on your device and used only to title clips.'
   },
   {
     q: 'How long does Gem keep my clipboard history?',

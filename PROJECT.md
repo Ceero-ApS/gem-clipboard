@@ -31,3 +31,11 @@ Clipboard manager for macOS and Windows (Electron). See AGENTS.md for commands a
   [Microsoft Copilot](https://mobbin.com/screens/6b2ff76b-aeea-47aa-a184-ccbe6f35b26d) for the sidebar,
   [Microsoft Teams](https://mobbin.com/screens/31f112a6-8329-4475-a70c-a27ff030b53c) for the groups,
   [Langdock](https://mobbin.com/screens/3255e6bd-ff69-477f-9762-ef14f56b35cc) for provider and key rows.
+
+### 2026-12-28: OpenRouter titles images, the other providers don't
+
+- Image clips go to an AI provider only when OpenRouter is chosen, so nobody who set up
+  another provider for text starts sending screenshots after an update.
+- The model list is short and fixed: very cheap, reads images, answers without reasoning,
+  and has hosts that don't keep prompts (requests set `data_collection: deny`).
+- Each provider keeps its own saved key; switching never sends one provider's key to another.

@@ -62,7 +62,7 @@ export type Theme = z.infer<typeof themeSchema>
 export const titleStyleSchema = z.enum(['short', 'descriptive'])
 export type TitleStyle = z.infer<typeof titleStyleSchema>
 
-export const aiProviderSchema = z.enum(['openai', 'gemini', 'anthropic'])
+export const aiProviderSchema = z.enum(['openai', 'gemini', 'anthropic', 'openrouter'])
 export type AiProvider = z.infer<typeof aiProviderSchema>
 
 /**
@@ -85,14 +85,30 @@ export const AI_MODELS: Record<AiProvider, { id: string; label: string }[]> = {
     { id: 'gemini-3.5-flash-lite', label: 'Flash-Lite 3.5 · cheapest' },
     { id: 'gemini-3.8-flash', label: 'Flash 3.8' },
     { id: 'gemini-4-argon', label: 'Gemini 4 Argon' }
+  ],
+  // Only very cheap models that read images, can answer without reasoning first
+  // and have hosts that don't keep prompts (requestTitle asks for those).
+  openrouter: [
+    { id: 'qwen/qwen4-35b-a3b', label: 'Qwen4 35B' },
+    { id: 'google/gemma-4-26b-a4b-it', label: 'Gemma 4 26B' },
+    { id: 'thinkingmachines/inkling-2-mini', label: 'Inkling 2 Mini' },
+    { id: 'deepseek/deepseek-v4.1-flash-1214', label: 'DeepSeek V4.1 Flash' },
+    { id: 'mistralai/ministral-3b-2512', label: 'Ministral 3B' },
+    { id: 'openai/gpt-6-luna', label: 'GPT-6 Luna' }
   ]
+}
+
+/** Image clips are only sent to a provider that was chosen with that on offer. */
+export function titlesImages(provider: AiProvider): boolean {
+  return provider === 'openrouter'
 }
 
 /** The default (cheapest) model for each provider. */
 export const DEFAULT_MODEL: Record<AiProvider, string> = {
   anthropic: AI_MODELS.anthropic[0]!.id,
   openai: AI_MODELS.openai[0]!.id,
-  gemini: AI_MODELS.gemini[0]!.id
+  gemini: AI_MODELS.gemini[0]!.id,
+  openrouter: AI_MODELS.openrouter[0]!.id
 }
 
 /** Resolve a stored model to a valid one for the provider (falls back to cheapest). */
@@ -141,7 +157,7 @@ export function shortcutLabel(accel: string, isMac: boolean): string {
   return found?.label ?? list[0]!.label
 }
 
-const DEFAULT_AI = { enabled: false, provider: 'anthropic' as const, encryptedKey: '', model: '', titleStyle: 'short' as const }
+const DEFAULT_AI = { enabled: false, provider: 'anthropic' as const, encryptedKey: '', otherKeys: {}, model: '', titleStyle: 'short' as const }
 
 /** On-disk settings; the API key is stored encrypted and never sent to the renderer. */
 export const settingsFileSchema = z
@@ -154,7 +170,10 @@ export const settingsFileSchema = z
       .object({
         enabled: z.boolean().catch(false),
         provider: aiProviderSchema.catch('anthropic'),
+        /** Key of the active provider. */
         encryptedKey: z.string().catch(''),
+        /** Encrypted keys of the other providers, so a key only goes to its own. */
+        otherKeys: z.record(z.string(), z.string()).catch({}),
         model: z.string().catch(''),
         titleStyle: titleStyleSchema.catch('short')
       })

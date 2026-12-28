@@ -26,11 +26,11 @@ import {
   type TitlesProgress,
   type UpdateState
 } from '../shared/types'
-import { Enricher, isSecret } from './enricher'
+import { Enricher } from './enricher'
 import { SettingsStore } from './settings'
 import { HistoryStore } from './store'
 import { createTrayIcon } from './trayIcon'
-import { checkForUpdate, downloadUpdate, initUpdater, installUpdate, updateState } from './updater'
+import { checkForUpdate, downloadUpdate, initUpdater, refreshUpdate, installUpdate, updateState } from './updater'
 import { ClipboardWatcher } from './watcher'
 
 const PANEL_HEIGHT = 380
@@ -133,6 +133,7 @@ function createPanel(): BrowserWindow {
 
 /** Standalone, screen-centered Settings window (the same renderer at #settings). */
 function openSettings(): void {
+  void refreshUpdate()
   if (settingsWin && !settingsWin.isDestroyed()) {
     settingsWin.show()
     settingsWin.focus()
@@ -474,7 +475,7 @@ function showItemMenu(id: string): void {
     { label: 'Paste', click: () => pasteItem(item) },
     { label: 'Copy', click: () => writeItemToClipboard(item) },
     { label: 'Rename…', click: () => panel?.webContents.send('item:edit', id) },
-    ...(settings.aiEnabled() && ['text', 'code', 'markdown'].includes(item.kind) && !isSecret(item)
+    ...(enricher.canTitle(item)
       ? [{ label: 'Regenerate title', click: () => enricher.regenerate(id) }]
       : []),
     { type: 'separator' },

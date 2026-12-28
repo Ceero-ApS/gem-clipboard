@@ -107,7 +107,7 @@ const softwareLd = {
     'Rename any clip — double-click its title',
     'Keyboard-first panel on a configurable shortcut (⌘⇧V / Ctrl+Alt+V by default)',
     'Local-only history with configurable retention',
-    'Optional bring-your-own-key AI titles (OpenAI, Gemini, Anthropic)',
+    'Optional bring-your-own-key AI titles (OpenAI, Gemini, Anthropic, OpenRouter)',
     'Universal macOS build — signed, notarized, Intel and Apple Silicon'
   ]
 }
