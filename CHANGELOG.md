@@ -5,6 +5,11 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.35] — 2026-12-28
+
+- **Settings stays in front.** Opening Gem while Settings was open put the panel on top of it. The panel now opens behind Settings.
+- **Escape works in the API key field.** Pressing Escape while typing a key now closes Settings, as it does everywhere else in that window. Your saved key isn't changed.
+
 ## [0.2.34] — 2026-12-28
 
 - **Readable buttons.** Green buttons such as "Download", "Restart & update" and "Save" turned light grey with white text when you pointed at them in light mode. They now stay green.

@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.34
+## What's new — v0.2.35
+
+- **Settings stays in front** — opening Gem no longer puts the panel on top of Settings.
+- **Escape in the API key field** — closes Settings, like everywhere else in the window.
+
+### v0.2.34
 
 - **Readable buttons** — green buttons stay green when you point at them.
 - **Native fonts on Windows** — Segoe UI for text, Cascadia Mono or Consolas for code.
