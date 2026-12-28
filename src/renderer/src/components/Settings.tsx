@@ -332,7 +332,6 @@ function AiPane({ settings, onAiChange, onRegenerateAll, titlesProgress }: Setti
               aria-invalid={ai.keyRejected}
               onChange={(e) => setKeyDirty(e.target.value.trim().length > 0)}
               onKeyDown={(e) => {
-                e.stopPropagation()
                 if (e.key === 'Enter') submitAi({})
               }}
             />
