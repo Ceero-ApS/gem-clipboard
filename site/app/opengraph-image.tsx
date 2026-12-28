@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
-import { BRICOLAGE_400_B64, BRICOLAGE_700_B64 } from './og-fonts'
+import { HANKEN_400_B64, HANKEN_500_B64 } from './og-fonts'
 
-export const alt = 'Gem — the context-aware clipboard for macOS & Windows'
+export const alt = 'Gem, a free clipboard manager for Mac and Windows'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -10,8 +10,8 @@ const GEM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120
 const gemDataUri = `data:image/svg+xml;base64,${Buffer.from(GEM_SVG).toString('base64')}`
 
 export default function OpengraphImage() {
-  const bold = Buffer.from(BRICOLAGE_700_B64, 'base64')
-  const regular = Buffer.from(BRICOLAGE_400_B64, 'base64')
+  const medium = Buffer.from(HANKEN_500_B64, 'base64')
+  const regular = Buffer.from(HANKEN_400_B64, 'base64')
 
   return new ImageResponse(
     (
@@ -27,35 +27,26 @@ export default function OpengraphImage() {
           backgroundImage:
             'radial-gradient(1000px 560px at 92% -12%, rgba(255,214,92,0.42), transparent 60%), radial-gradient(760px 520px at -6% 112%, rgba(47,191,113,0.22), transparent 60%)',
           color: '#1c1510',
-          fontFamily: 'Bricolage'
+          fontFamily: 'Hanken Grotesk'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={gemDataUri} width={58} height={58} alt="" />
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-            <div style={{ fontSize: 38, fontWeight: 700 }}>Gem</div>
+            <div style={{ fontSize: 38, fontWeight: 500 }}>Gem</div>
             <div style={{ fontSize: 20, fontWeight: 400, color: 'rgba(28,21,16,0.5)' }}>
-              by Ceero
+              by WhatItShouldCost
             </div>
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 96, fontWeight: 700, lineHeight: 1.05, letterSpacing: -3 }}>
-            Every copy, kept
+          <div style={{ display: 'flex', fontSize: 96, fontWeight: 500, lineHeight: 1.05, letterSpacing: 0 }}>
+            Copy it once.
           </div>
-          <div style={{ display: 'flex', fontSize: 96, fontWeight: 700, lineHeight: 1.05, letterSpacing: -3 }}>
-            and{' '}
-            <span
-              style={{
-                marginLeft: 24,
-                paddingBottom: 6,
-                borderBottom: '12px solid rgba(47,191,113,0.5)'
-              }}
-            >
-              understood.
-            </span>
+          <div style={{ display: 'flex', fontSize: 96, fontWeight: 500, lineHeight: 1.05, letterSpacing: 0 }}>
+            Find it again.
           </div>
           <div
             style={{
@@ -71,7 +62,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 26, fontWeight: 400 }}>
-          <span style={{ display: 'flex', color: '#0b7e57', fontWeight: 700 }}>Free forever</span>
+          <span style={{ display: 'flex', color: '#0b7e57', fontWeight: 500 }}>Free</span>
           <span style={{ display: 'flex', color: 'rgba(28,21,16,0.28)' }}>•</span>
           <span style={{ display: 'flex', color: 'rgba(28,21,16,0.6)' }}>Open source</span>
           <span style={{ display: 'flex', color: 'rgba(28,21,16,0.28)' }}>•</span>
@@ -82,8 +73,8 @@ export default function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: 'Bricolage', data: bold, weight: 700, style: 'normal' },
-        { name: 'Bricolage', data: regular, weight: 400, style: 'normal' }
+        { name: 'Hanken Grotesk', data: medium, weight: 500, style: 'normal' },
+        { name: 'Hanken Grotesk', data: regular, weight: 400, style: 'normal' }
       ]
     }
   )

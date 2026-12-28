@@ -31,10 +31,11 @@ html {
 }
 
 body {
-  font-family: var(--font-body), -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font), -apple-system, 'Segoe UI', sans-serif;
   background: var(--paper);
   color: var(--ink);
   font-size: 17px;
+  letter-spacing: 0.006em;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -43,8 +44,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.003em;
 }
 
 a {
@@ -79,8 +79,8 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 600;
   font-size: 1.15rem;
   text-decoration: none;
 }
@@ -93,10 +93,10 @@ a {
 }
 
 .brand__by {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-weight: 500;
-  font-size: 0.68rem;
-  color: var(--ink-faint);
+  font-size: 0.82rem;
+  color: var(--ink-dim);
   margin-left: -0.15rem;
 }
 
@@ -144,71 +144,12 @@ a {
   text-align: center;
 }
 
-.hero__eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.75rem;
-  max-width: 100%;
-  font-size: clamp(0.85rem, 3vw, 0.95rem);
-  font-weight: 500;
-  color: var(--ink-dim);
-  letter-spacing: 0.01em;
-  margin-bottom: 1.7rem;
-}
-
-.hero__free {
-  position: relative;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--emerald-deep);
-}
-
-.hero__free::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--emerald) 45%, transparent);
-}
-
-.hero__sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ink-faint);
-  flex-shrink: 0;
-}
-
 .hero h1 {
   font-size: clamp(2.7rem, 7.5vw, 5rem);
   line-height: 1.02;
-  font-weight: 750;
+  font-weight: 500;
   max-width: 15ch;
   margin: 0 auto 1.3rem;
-}
-
-.hero h1 .u {
-  position: relative;
-  white-space: nowrap;
-}
-
-.hero h1 .u::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.06em;
-  height: 0.14em;
-  background: var(--emerald);
-  opacity: 0.5;
-  border-radius: 99px;
-  z-index: -1;
 }
 
 .hero__lede {
@@ -293,9 +234,9 @@ a {
 }
 
 .stats__num {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1;
 }
@@ -398,7 +339,7 @@ a {
 .clipcard__head {
   padding: 0.5rem 0.85rem;
   font-size: 0.84rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
   flex-shrink: 0;
   display: flex;
@@ -505,14 +446,14 @@ a {
 
 .mdtitle {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
   margin-bottom: 0.3rem;
 }
 
 .mdcheck {
   color: var(--green);
   margin-right: 0.38rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .linkbody {
@@ -539,7 +480,7 @@ a {
 
 .linkbody__host {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
@@ -553,9 +494,9 @@ a {
 }
 
 .keycap {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
@@ -567,19 +508,10 @@ a {
 
 /* ── Sections shared ────────────────────────────────── */
 
-.kicker {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--emerald-deep);
-  margin-bottom: 0.7rem;
-}
-
 .h2 {
   font-size: clamp(1.9rem, 4.4vw, 3rem);
   line-height: 1.08;
-  font-weight: 720;
+  font-weight: 500;
   max-width: 22ch;
 }
 
@@ -686,7 +618,7 @@ a {
 
 .scrolly__step h3 {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .scrolly__step p {
@@ -715,7 +647,7 @@ a {
 .bigcard__head {
   padding: 0.8rem 1.1rem;
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
   display: flex;
   justify-content: space-between;
@@ -848,7 +780,7 @@ a {
 }
 
 .demoscene__menu-app {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .demoscene__clock {
@@ -957,7 +889,7 @@ a {
 .democard__head {
   padding: 0.32rem 0.6rem;
   font-size: clamp(0.55rem, 1.05vw, 0.78rem);
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
   white-space: nowrap;
   overflow: hidden;
@@ -1076,7 +1008,7 @@ a {
 .minicard__head {
   padding: 0.35rem 0.6rem;
   font-size: 0.72rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -1102,10 +1034,6 @@ a {
   padding: clamp(4rem, 9vw, 7rem) 0;
   background: var(--ink);
   color: var(--paper);
-}
-
-.keys .kicker {
-  color: #55d69a;
 }
 
 .keys .h2 {
@@ -1186,7 +1114,7 @@ a {
 
 .trust__row h3 {
   font-size: 1.12rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .trust__row p {
@@ -1220,27 +1148,9 @@ a {
 .article__h1 {
   font-size: clamp(2.1rem, 5.2vw, 3.4rem);
   line-height: 1.05;
-  font-weight: 750;
+  font-weight: 500;
   max-width: 18ch;
   margin-bottom: 1.2rem;
-}
-
-.article__h1 .u {
-  position: relative;
-  white-space: nowrap;
-}
-
-.article__h1 .u::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.06em;
-  height: 0.12em;
-  background: var(--emerald);
-  opacity: 0.5;
-  border-radius: 99px;
-  z-index: -1;
 }
 
 .article__lede {
@@ -1290,9 +1200,9 @@ a {
 
 .cmp thead th {
   text-align: left;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 1rem 1.2rem;
   background: var(--paper-deep);
   border-bottom: 1px solid var(--line);
@@ -1327,7 +1237,7 @@ a {
 
 .cmp__yes {
   color: var(--green);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cmp__yes--brand {
@@ -1359,9 +1269,9 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem 0;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
 }
@@ -1476,13 +1386,6 @@ a {
   color: inherit;
 }
 
-.footer__ceeromark {
-  width: 10px;
-  height: auto;
-  display: block;
-  opacity: 0.85;
-}
-
 .footer__links {
   display: flex;
   gap: 1.4rem;
@@ -1575,7 +1478,7 @@ a {
 .pinmobile__head {
   padding: 0.5rem 0.85rem;
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -1600,7 +1503,7 @@ a {
   text-align: center;
 }
 
-/* Demo scene — mobile-native portrait "pop up, grab, gone" */
+/* Demo scene — mobile-native portrait open, pick, paste */
 .demomobile {
   position: relative;
   margin-top: 2rem;
@@ -1669,7 +1572,7 @@ a {
 
 .demomobile__keys span {
   font-size: 0.85rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
   background: var(--card);
   border-radius: 8px;
@@ -1734,7 +1637,7 @@ a {
 .demomobile__cardhead {
   padding: 0.3rem 0.5rem;
   font-size: 0.66rem;
-  font-weight: 650;
+  font-weight: 600;
   color: #fff;
   white-space: nowrap;
 }

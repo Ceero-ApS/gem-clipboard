@@ -1,7 +1,7 @@
 # Gem site — design notes
 
 The marketing site for Gem (`site/`, Next.js App Router). The visual identity —
-warm paper ground, Bricolage Grotesque display over Instrument Sans body,
+warm paper ground, Hanken Grotesk (the WhatItShouldCost typeface, headings at 500),
 emerald accent, scrollytelling demo — was established before this file and is
 not up for re-litigation here. This file records the references that ground
 changes to it, so future work isn't generated from the model's internal average
