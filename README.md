@@ -22,7 +22,11 @@
 
 ---
 
-## What's new — v0.2.32
+## What's new — v0.2.33
+
+- **Security updates** — the libraries that clean up formatted clips and compare versions are patched against known vulnerabilities.
+
+### v0.2.32
 
 - **Settings remembers updates** — a version found or downloaded while Settings was closed is there when you open it.
 
