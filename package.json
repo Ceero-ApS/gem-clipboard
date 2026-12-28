@@ -1,6 +1,6 @@
 {
   "name": "gem",
-  "version": "0.2.35",
+  "version": "0.2.36",
   "description": "Gem, a free clipboard manager for macOS and Windows.",
   "main": "./out/main/index.js",
   "type": "module",

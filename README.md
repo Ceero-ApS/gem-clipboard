@@ -23,7 +23,14 @@
 
 ---
 
-## What's new — v0.2.35
+## What's new — v0.2.36
+
+- **OpenRouter for AI titles** — pick from six very cheap models that read text and images.
+- **Titles for images** — copied images and screenshots get titles too, with OpenRouter only.
+- **One API key per service** — switching service no longer reuses the old key.
+- **Newer updates show up** — Gem checks each time you open Settings.
+
+### v0.2.35
 
 - **Settings stays in front** — opening Gem no longer puts the panel on top of Settings.
 - **Escape in the API key field** — closes Settings, like everywhere else in the window.
