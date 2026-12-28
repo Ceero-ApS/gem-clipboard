@@ -4,6 +4,15 @@ Clipboard manager for macOS and Windows (Electron). See AGENTS.md for commands a
 
 ## Decisions
 
+### 2026-12-28: Gem is credited to WhatItShouldCost, and the site uses its typeface
+
+- "By WhatItShouldCost" everywhere, linking to https://whatitshouldcost.dk. The .com is an
+  unrelated company. Repository and release addresses stay under `Ceero-ApS`.
+- The site uses Hanken Grotesk alone, headings at weight 500, as WhatItShouldCost does. It
+  replaced Bricolage Grotesque and Instrument Sans, which looked like a generated template.
+- Copy is plain sentences: no small capitals above headings, no underlined headline words,
+  no slogans in threes. Say exactly when Gem goes online.
+
 ### 2026-12-27: solid neutral UI replaces glassmorphism
 
 - Opaque neutral surfaces, hairline borders, and one green accent reserved for

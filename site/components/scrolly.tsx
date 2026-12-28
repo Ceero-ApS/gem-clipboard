@@ -6,23 +6,23 @@ import { useRef, useState } from 'react'
 const STEPS = [
   {
     key: 'code',
-    title: 'Code with syntax highlighting',
-    caption: 'Language auto-detected, syntax colored, long lines wrapped. Snippets stay legible.'
+    title: 'Code',
+    caption: 'Gem detects the language and colors the syntax. Long lines wrap, so you can read the whole snippet.'
   },
   {
     key: 'link',
-    title: 'Links as rich cards',
-    caption: 'The hostname up front, the full URL preserved. No more mystery strings.'
+    title: 'Links',
+    caption: 'The site name comes first, with the full address below it.'
   },
   {
     key: 'color',
-    title: 'Color hex-code swatches',
-    caption: 'Copy #hex, rgb() or hsl() and you see the swatch, not the string.'
+    title: 'Colors',
+    caption: 'Copy a hex, rgb() or hsl() value and the card fills with that color.'
   },
   {
     key: 'shot',
-    title: 'Screenshot thumbnails',
-    caption: 'Image and screenshot previews in the panel, originals kept at full quality.'
+    title: 'Screenshots',
+    caption: 'You get a thumbnail in the panel. The original keeps its full quality.'
   }
 ]
 
@@ -45,9 +45,8 @@ export function Scrolly() {
           <div className="shell" style={{ width: '100%' }}>
             <div className="scrolly__grid">
               <div>
-                <div className="kicker">Context-aware previews</div>
                 <h2 className="h2" style={{ marginBottom: '1.6rem' }}>
-                  A clipboard history that previews what you copied
+                  See what you copied before you paste it
                 </h2>
                 <div className="scrolly__steps">
                   {STEPS.map((step, i) => (
@@ -173,19 +172,19 @@ function LinkCard() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          ceero.eu
+          whatitshouldcost.dk
         </motion.span>
         <motion.span
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.55 }}
         >
-          https://ceero.eu/work
+          https://whatitshouldcost.dk
         </motion.span>
       </div>
       <div className="bigcard__foot">
         <span>2m ago</span>
-        <span>34 characters</span>
+        <span>27 characters</span>
       </div>
     </div>
   )

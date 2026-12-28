@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
+import { Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import {
   DESCRIPTION,
@@ -17,20 +17,16 @@ import {
 } from '../lib/site'
 import './globals.css'
 
-const display = Bricolage_Grotesque({
+/** The WhatItShouldCost typeface, so Gem reads as part of the family. */
+const font = Hanken_Grotesk({
   subsets: ['latin'],
-  variable: '--font-display'
-})
-
-const body = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-body'
+  variable: '--font'
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Gem — Free Open-Source Clipboard Manager for Mac & Windows',
+    default: 'Gem: Free Open-Source Clipboard Manager for Mac & Windows',
     template: '%s · Gem'
   },
   description: META_DESCRIPTION,
@@ -49,7 +45,7 @@ export const metadata: Metadata = {
     'open source clipboard manager',
     'pinboards',
     'macOS clipboard',
-    'context-aware clipboard'
+    'clipboard with previews'
   ],
   authors: [{ name: MAKER, url: MAKER_URL }],
   creator: MAKER,
@@ -65,13 +61,13 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Gem',
     url: SITE_URL,
-    title: 'Gem — Free Open-Source Clipboard Manager for Mac & Windows',
+    title: 'Gem: Free Open-Source Clipboard Manager for Mac & Windows',
     description: DESCRIPTION,
     locale: 'en_US'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gem — Free Open-Source Clipboard Manager for Mac & Windows',
+    title: 'Gem: Free Open-Source Clipboard Manager for Mac & Windows',
     description: DESCRIPTION
   }
 }
@@ -102,13 +98,13 @@ const softwareLd = {
     url: MAKER_URL
   },
   featureList: [
-    'Context-aware previews for code, markdown, links, colors and images',
+    'Previews of code, markdown, links, colors and images',
     'Pinboards for reusable snippets',
-    'Rename any clip — double-click its title',
+    'Rename any clip by double-clicking its title',
     'Keyboard-first panel on a configurable shortcut (⌘⇧V / Ctrl+Alt+V by default)',
     'Local-only history with configurable retention',
     'Optional bring-your-own-key AI titles (OpenAI, Gemini, Anthropic, OpenRouter)',
-    'Universal macOS build — signed, notarized, Intel and Apple Silicon'
+    'Signed and notarized macOS build for Intel and Apple Silicon'
   ]
 }
 
@@ -131,7 +127,7 @@ const orgLd = {
   '@type': 'Organization',
   name: MAKER,
   url: MAKER_URL,
-  logo: `${SITE_URL}/ceero-icon.png`
+  logo: `${SITE_URL}/whatitshouldcost-icon.png`
 }
 
 const faqLd = {
@@ -146,7 +142,7 @@ const faqLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={font.variable}>
       <body>
         {children}
         <Analytics />

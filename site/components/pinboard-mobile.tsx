@@ -90,7 +90,7 @@ export function PinboardMobile() {
         </div>
       </div>
 
-      <p className="pinmobile__hint">Drag a clip onto a board — it&apos;s kept for good.</p>
+      <p className="pinmobile__hint">Drag a clip onto a board to keep it.</p>
     </div>
   )
 }

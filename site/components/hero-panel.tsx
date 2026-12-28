@@ -325,7 +325,7 @@ const POOL: Card[] = [
     meta: '164 characters',
     body: (
       <div className="clipcard__body">
-        Thanks for the report — I can reproduce it. Fix is going out in the next
+        Thanks for the report. I can reproduce it. Fix is going out in the next
         release; I&apos;ll follow up here when it ships.
       </div>
     )

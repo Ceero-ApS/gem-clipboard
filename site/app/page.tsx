@@ -47,28 +47,18 @@ export default async function Page() {
       <main>
         <header className="hero shell">
           <FadeIn>
-            <p className="hero__eyebrow">
-              <span className="hero__free">Free forever</span>
-              <span className="hero__sep" aria-hidden="true" />
-              Open source
-              <span className="hero__sep" aria-hidden="true" />
-              Mac &amp; Windows
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.08}>
             <h1>
-              Every copy, <span className="u">kept</span> and{' '}
-              <span className="u">understood</span>.
+              Copy it once. <br />
+              Find it again.
             </h1>
           </FadeIn>
-          <FadeIn delay={0.16}>
+          <FadeIn delay={0.08}>
             <p className="hero__lede">
-              Gem watches your clipboard and turns every copy into something you can actually see —
-              highlighted code, rendered markdown, link cards, color swatches, screenshot
-              thumbnails.
+              Gem remembers the text, links, pictures and code you copy, and brings them back with one
+              shortcut. It&apos;s free and open source, for Mac and Windows.
             </p>
           </FadeIn>
-          <FadeIn delay={0.24}>
+          <FadeIn delay={0.16}>
             <div className="cta">
               <DownloadLink className="btn btn--primary" href={MAC_URL} platform="mac" location="hero">
                 <AppleIcon />
@@ -80,11 +70,9 @@ export default async function Page() {
               </DownloadLink>
             </div>
             <p className="hero__fineprint">
-              No account. No subscription. MIT licensed.
-              <br />
-              Switching from Paste?{' '}
+              No account and no subscription. Coming from Paste?{' '}
               <Link className="hero__inlinelink" href="/paste-alternative">
-                See how Gem compares →
+                See how they compare
               </Link>
             </p>
             <Stats stats={stats} />
@@ -96,11 +84,10 @@ export default async function Page() {
 
         <section className="demo shell" id="demo">
           <FadeIn>
-            <div className="kicker">In action</div>
-            <h2 className="h2">Pop up. Grab. Gone.</h2>
+            <h2 className="h2">Open it, pick a clip, keep working</h2>
             <p className="section-lede">
-              One shortcut over whatever you&apos;re doing, pick a clip, and it warps away —
-              exactly like it never left your keyboard.
+              Press the shortcut over any app, choose a clip and press Enter. Gem pastes it and gets
+              out of the way.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -118,15 +105,13 @@ export default async function Page() {
           <div className="split">
             <FadeIn>
               <div>
-                <div className="kicker">Pinboards</div>
-                <h2 className="h2">Keep the ones you reuse</h2>
+                <h2 className="h2">Keep the things you paste every week</h2>
                 <p className="section-lede">
-                  Drag a card onto a board and it&apos;s saved for good — regexes, signatures,
-                  answers to the same five emails. Boards live as tabs, one keystroke away, and
-                  never expire.
+                  Drag a card onto a board and it stays until you delete it: a signature, a regex, the
+                  reply you send most often. Boards sit as tabs next to your history.
                 </p>
                 <p className="section-note">
-                  Double-click a card&apos;s title to rename it. The name sticks.
+                  Double-click a card&apos;s title to rename it.
                 </p>
               </div>
             </FadeIn>
@@ -140,9 +125,8 @@ export default async function Page() {
         <section className="keys">
           <div className="shell" style={{ textAlign: 'center' }}>
             <FadeIn>
-              <div className="kicker">Keyboard-first</div>
               <h2 className="h2" style={{ margin: '0 auto' }}>
-                Your hands never leave the keys
+                Everything works from the keyboard
               </h2>
             </FadeIn>
             <KeyPress />
@@ -157,46 +141,55 @@ export default async function Page() {
                 <kbd>⇥</kbd> switch boards
               </span>
               <span>
-                <kbd>Esc</kbd> gone
+                <kbd>Esc</kbd> close
               </span>
             </div>
             <p className="keys__note">
-              ⌘⇧V on Mac · Ctrl+Alt+V on Windows — or pick another in Settings
+              ⌘⇧V on Mac, Ctrl+Alt+V on Windows. You can change it in Settings.
             </p>
           </div>
         </section>
 
         <section className="trust shell" id="trust">
           <FadeIn>
-            <div className="kicker">Boring on purpose</div>
-            <h2 className="h2">Your clipboard is none of our business</h2>
+            <h2 className="h2">What you copy stays on your computer</h2>
           </FadeIn>
           <div className="trust__rows">
             <FadeIn>
               <div className="trust__row">
-                <h3>Local-only history</h3>
+                <h3>Your history is a local file</h3>
                 <p>
-                  Everything lives in a plain file on your machine. No account, no sync, no
-                  telemetry — the code is open if you want to check.
+                  Gem saves it on your own machine. There&apos;s no account, no sync and no tracking, and
+                  you can read the source code to check.
                 </p>
               </div>
             </FadeIn>
             <FadeIn>
               <div className="trust__row">
-                <h3>Tidies itself</h3>
+                <h3>Old clips are deleted</h3>
                 <p>
-                  History is deleted after 7 days by default — set anything from 1 day to forever.
-                  Pinned items and pinboards always stay.
+                  History is kept for 7 days unless you choose something else, from 1 day to forever. Pins
+                  and boards always stay.
                 </p>
               </div>
             </FadeIn>
             <FadeIn>
               <div className="trust__row">
-                <h3>AI titles, your key</h3>
+                <h3>AI titles are optional</h3>
                 <p>
-                  Optional: name clips automatically with your own OpenAI, Gemini, Anthropic
-                  or OpenRouter API key. Stored encrypted on-device, off by default, and the only network calls the
-                  app ever makes.
+                  Gem can name clips with your own OpenAI, Gemini, Anthropic or OpenRouter key. It&apos;s
+                  off until you turn it on, and the key is stored encrypted on your computer. Once
+                  it&apos;s on, the text of new clips goes to the provider you chose. OpenRouter gets
+                  copied pictures too.
+                </p>
+              </div>
+            </FadeIn>
+            <FadeIn>
+              <div className="trust__row">
+                <h3>When Gem goes online</h3>
+                <p>
+                  It asks GitHub for a new version when it starts and when you open Settings. AI
+                  titles are the only other reason.
                 </p>
               </div>
             </FadeIn>
@@ -205,8 +198,7 @@ export default async function Page() {
 
         <section className="faq shell" id="faq">
           <FadeIn>
-            <div className="kicker">FAQ</div>
-            <h2 className="h2">Questions, answered</h2>
+            <h2 className="h2">Questions</h2>
           </FadeIn>
           <div className="faq__list">
             {FAQ.map(({ q, a }) => (
@@ -226,9 +218,8 @@ export default async function Page() {
         <section className="download shell" id="download">
           <FadeIn>
             <div className="download__card">
-              <div className="kicker">Get Gem</div>
               <h2 className="h2" style={{ margin: '0 auto' }}>
-                Copy something worth keeping
+                Download Gem for free
               </h2>
               <div className="download__buttons">
                 <DownloadLink
@@ -251,11 +242,11 @@ export default async function Page() {
                 </DownloadLink>
               </div>
               <p className="download__note">
-                The <b>macOS</b> build is signed with a Developer ID and notarized by Apple, so
-                it opens with no warning &mdash; just move Gem to Applications and open it. On{' '}
-                <b>Windows</b>: the installer isn&apos;t code-signed yet, so choose{' '}
-                <em>More info → Run anyway</em> if SmartScreen appears. Everything is inspectable
-                on <a href={REPO_URL}>GitHub</a>.
+                On a <b>Mac</b>, unzip the file and move Gem to Applications. It&apos;s signed and
+                notarized by Apple, so it opens without a warning. On <b>Windows</b>, run the
+                installer. It isn&apos;t code-signed yet, so if SmartScreen appears, choose{' '}
+                <em>More info</em> and then <em>Run anyway</em>. The source is on{' '}
+                <a href={REPO_URL}>GitHub</a>.
               </p>
             </div>
           </FadeIn>
@@ -266,7 +257,6 @@ export default async function Page() {
         <span className="footer__maker">
           MIT © {new Date().getFullYear()} Gem by{' '}
           <a href={MAKER_URL}>
-            <CeeroMark />
             {MAKER}
           </a>
         </span>
@@ -293,19 +283,6 @@ function GemMark() {
         <polygon points="432,476 592,476 512,796" fill="#3ecf7d" />
         <polygon points="592,476 752,476 512,796" fill="#0c6b3c" />
       </g>
-    </svg>
-  )
-}
-
-function CeeroMark() {
-  return (
-    <svg className="footer__ceeromark" viewBox="0 0 183 202" aria-hidden="true">
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M172.57 171.86C133.27 211.16 69.5405 211.16 30.2405 171.86C-9.05953 132.56 -9.06953 68.8297 30.2405 29.5297C69.5405 -9.77031 133.27 -9.77031 172.57 29.5297C186.12 43.0797 186.12 65.1696 172.57 78.7196L150.59 100.69L172.56 122.66C186.12 136.21 186.12 158.31 172.57 171.86ZM145.24 85.9997C149.23 82.0097 149.23 75.4196 145.24 71.4296L137.95 64.1397C117.75 43.9397 85.0501 43.9397 64.8601 64.1397C44.6601 84.3397 44.6601 117.04 64.8601 137.23C85.0601 157.43 117.76 157.43 137.95 137.23L140.57 134.61L150.59 144.63L147.97 147.25C122.24 172.98 80.5603 172.98 54.8303 147.25C29.1003 121.52 29.1003 79.8396 54.8303 54.1096C80.5603 28.3796 122.24 28.3796 147.97 54.1096L162.54 68.6796C170.55 60.6596 170.55 47.5497 162.54 39.5297C128.77 5.75969 74.0302 5.75969 40.2502 39.5297C6.48024 73.2997 6.48024 128.04 40.2502 161.82C74.0202 195.6 128.76 195.59 162.54 161.82C170.56 153.81 170.56 140.69 162.54 132.67L140.57 110.7L126 125.29C119.45 131.84 110.69 135.59 101.4 135.59C92.1101 135.59 83.36 131.84 76.8 125.29C70.25 118.74 66.5002 109.97 66.5002 100.7C66.5002 91.4197 70.25 82.6496 76.8 76.0996C83.35 69.5496 92.1101 65.7996 101.4 65.7996C110.69 65.7996 119.44 69.5496 126 76.0996L128.62 78.7196L118.6 88.7396L115.98 86.1197C112.09 82.2297 106.93 79.9696 101.41 79.9696C95.8904 79.9696 90.7301 82.2197 86.8401 86.1197C82.9501 90.0097 80.6902 95.1797 80.6902 100.69C80.6902 106.2 82.9501 111.38 86.8401 115.26C90.7301 119.15 95.8904 121.41 101.41 121.41C106.93 121.41 112.09 119.16 115.98 115.26L145.24 85.9997Z"
-      />
     </svg>
   )
 }

@@ -1,11 +1,11 @@
 {
   "name": "gem",
   "version": "0.2.35",
-  "description": "Gem — the context-aware clipboard for macOS. Every copy, kept and understood.",
+  "description": "Gem, a free clipboard manager for macOS and Windows.",
   "main": "./out/main/index.js",
   "type": "module",
   "private": true,
-  "author": "Ceero",
+  "author": "WhatItShouldCost",
   "license": "MIT",
   "scripts": {
     "dev": "electron-vite dev --watch",

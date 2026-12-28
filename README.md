@@ -5,8 +5,9 @@
 <h1 align="center">Gem</h1>
 
 <p align="center">
-  A free, open-source, context-aware clipboard manager for <b>macOS</b> and <b>Windows</b>.<br>
-  Every copy, kept and understood.
+  A free, open-source clipboard manager for <b>macOS</b> and <b>Windows</b>.<br>
+  Copy it once. Find it again.<br>
+  By <a href="https://whatitshouldcost.dk">WhatItShouldCost</a>
 </p>
 
 <p align="center">
@@ -81,14 +82,14 @@ SHA-256 checksums.
 
 ---
 
-Gem watches your clipboard and turns every copy into something you can actually see —
-highlighted code, rendered markdown, link cards, color swatches, screenshot thumbnails.
+Gem remembers the text, links, pictures and code you copy, and shows a preview of each.
 Press **⌘⇧V** (macOS) or **Ctrl+Alt+V** (Windows) to open the panel over any app, arrow
 to the clip you want, and press <kbd>↵</kbd> to paste it straight back into the app you
 came from.
 
-Everything stays local — no account, no sync, no telemetry. The only network calls Gem
-ever makes are the optional AI titles, and only if you turn them on with your own key.
+Your history stays on your computer, with no account, sync or telemetry. Gem goes online
+to ask GitHub for new versions and, if you turn on AI titles with your own key, to send
+the text of new clips to the provider you chose (with OpenRouter, pictures too).
 
 ## Download
 
@@ -174,4 +175,4 @@ pnpm dist:win     # build a Windows installer into dist/
 
 ## License
 
-[MIT](LICENSE) © Ceero
+[MIT](LICENSE). Gem is made by [WhatItShouldCost](https://whatitshouldcost.dk).
