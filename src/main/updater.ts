@@ -6,7 +6,20 @@ import type { UpdateState } from '../shared/types'
 const { autoUpdater } = electronUpdater
 
 type Emit = (state: UpdateState) => void
+/** The latest status, kept so a window opened later can still show it. */
+let current: UpdateState = { status: 'idle' }
 let emit: Emit = () => {}
+
+/**
+ * What a newly opened window should show. "Up to date" and errors go stale (and
+ * the quiet launch check can fail simply because the Mac is offline), so they
+ * only reach windows that are open when they happen.
+ */
+export function updateState(): UpdateState {
+  return current.status === 'not-available' || current.status === 'error'
+    ? { status: 'idle' }
+    : current
+}
 
 /**
  * Wire electron-updater to the GitHub releases feed (configured via build.publish,
@@ -14,7 +27,10 @@ let emit: Emit = () => {}
  * Settings — but a queued update installs on the next quit.
  */
 export function initUpdater(send: Emit): void {
-  emit = send
+  emit = (state) => {
+    current = state
+    send(state)
+  }
   autoUpdater.autoDownload = false
   autoUpdater.autoInstallOnAppQuit = true
 

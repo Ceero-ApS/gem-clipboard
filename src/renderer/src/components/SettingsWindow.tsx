@@ -27,6 +27,8 @@ export function SettingsWindow() {
     void window.api.appVersion().then(setVersion)
     // A batch may already be running from before this window was (re)opened.
     void window.api.getTitlesProgress().then(setTitlesProgress)
+    // An update may have been found or downloaded while this window was closed.
+    void window.api.getUpdateState().then(setUpdate)
     const offProgress = window.api.onTitlesProgress(setTitlesProgress)
     const offSettings = window.api.onSettingsChange(setSettings)
     const offUpdate = window.api.onUpdateStatus(setUpdate)

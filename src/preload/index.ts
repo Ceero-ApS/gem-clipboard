@@ -51,6 +51,7 @@ const api: GemApi = {
   closeOnboarding: () => ipcRenderer.invoke('onboarding:close') as Promise<void>,
   openPanel: () => ipcRenderer.invoke('panel:open') as Promise<void>,
   appVersion: () => ipcRenderer.invoke('app:version') as Promise<string>,
+  getUpdateState: () => ipcRenderer.invoke('update:state') as Promise<UpdateState>,
   checkForUpdate: () => ipcRenderer.invoke('update:check') as Promise<void>,
   downloadUpdate: () => ipcRenderer.invoke('update:download') as Promise<void>,
   installUpdate: () => ipcRenderer.invoke('update:install') as Promise<void>,
