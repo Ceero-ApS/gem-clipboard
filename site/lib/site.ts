@@ -4,7 +4,7 @@ export const MAC_URL = `${REPO_URL}/releases/latest/download/Gem-macOS-universal
 export const WIN_URL = `${REPO_URL}/releases/latest/download/Gem-Windows-Setup.exe`
 export const VERSION = '0.2.32'
 /** Ships in the SoftwareApplication JSON-LD as dateModified. Bump with VERSION. */
-export const VERSION_DATE = '2026-12-27'
+export const VERSION_DATE = '2026-12-28'
 
 /** Gem's maker, for attribution, authorship metadata and the Organization JSON-LD. */
 export const MAKER = 'Ceero'
