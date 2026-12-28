@@ -25,6 +25,10 @@
   /* Errors the user has to act on, nothing else. */
   --danger: light-dark(#c0303b, #ff7b7b);
   --radius: 12px;
+  /* Apple names first, then Windows. Chromium maps neither OS's UI font from a
+     generic name on Windows, so without Segoe UI it falls back to Arial. */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, 'Cascadia Mono', Consolas, monospace;
 
   --syntax-keyword: light-dark(#c0303b, #ff7b7b);
   --syntax-type: light-dark(#a8501a, #fc9867);
@@ -51,7 +55,7 @@ body,
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   color: var(--text);
   background: var(--bg);
@@ -543,7 +547,7 @@ body {
   height: 100%;
   padding: 2px 13px 0;
   overflow: hidden;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.6;
   mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
@@ -584,7 +588,7 @@ body {
 }
 
 .card__markdown code {
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   background: var(--surface-strong);
   padding: 1px 4px;
@@ -632,7 +636,7 @@ body {
 }
 
 .card__color-code {
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 600;
   color: #fff;
@@ -854,7 +858,7 @@ body {
 
 .preview__code {
   padding: 14px 16px;
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.65;
   background: var(--code-bg);
@@ -891,7 +895,7 @@ body {
 }
 
 .preview__markdown code {
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   background: var(--surface-strong);
   padding: 1px 4px;
@@ -1222,7 +1226,7 @@ body {
   border-radius: 8px;
   background: var(--bg);
   color: var(--text);
-  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 
@@ -1231,7 +1235,7 @@ body {
 }
 
 .settings__key::placeholder {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-family: var(--font-ui);
   color: var(--text-faint);
 }
 
@@ -1289,6 +1293,8 @@ body {
 }
 
 .settings__btn--accent:hover:not(:disabled) {
+  /* Keep the fill: the plain button's hover would put --accent-ink on grey. */
+  background: var(--accent);
   filter: brightness(1.07);
 }
 
