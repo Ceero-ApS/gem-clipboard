@@ -5,6 +5,10 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.33] — 2026-12-28
+
+- **Security updates.** Updated the libraries Gem uses to clean up formatted clips and to compare versions when updating, fixing known vulnerabilities in them. The most serious one was in a feature Gem doesn't use.
+
 ## [0.2.32] — 2026-12-28
 
 - **Settings remembers updates.** If Gem found or downloaded a new version while Settings was closed, Settings → Updates now shows it when you open it, with "Download" or "Restart & update" ready. Until now it went back to "Check for updates", so a waiting update was easy to miss.
