@@ -5,6 +5,11 @@ All notable changes to Gem are recorded here. Each version also has a matching
 and SHA-256 checksums. Format loosely follows [Keep a Changelog](https://keepachangelog.com);
 Gem is pre-1.0, so minor versions may include breaking changes.
 
+## [0.2.34] — 2026-12-28
+
+- **Readable buttons.** Green buttons such as "Download", "Restart & update" and "Save" turned light grey with white text when you pointed at them in light mode. They now stay green.
+- **Native fonts on Windows.** Gem now uses Segoe UI on Windows, and Cascadia Mono or Consolas for code, instead of falling back to an Arial-like font.
+
 ## [0.2.33] — 2026-12-28
 
 - **Security updates.** Updated the libraries Gem uses to clean up formatted clips and to compare versions when updating, fixing known vulnerabilities in them. The most serious one was in a feature Gem doesn't use.

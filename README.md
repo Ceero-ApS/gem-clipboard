@@ -22,7 +22,12 @@
 
 ---
 
-## What's new — v0.2.33
+## What's new — v0.2.34
+
+- **Readable buttons** — green buttons stay green when you point at them.
+- **Native fonts on Windows** — Segoe UI for text, Cascadia Mono or Consolas for code.
+
+### v0.2.33
 
 - **Security updates** — the libraries that clean up formatted clips and compare versions are patched against known vulnerabilities.
 
